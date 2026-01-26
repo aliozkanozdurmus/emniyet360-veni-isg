@@ -1,0 +1,43 @@
+{
+  "title": "Genel Denetim",
+  "sections": [
+    {
+      "title": "KKD Kontrolü",
+      "fields": [
+        {
+          "id": "helmet",
+          "type": "checkbox",
+          "label": "Baret",
+          "required": true
+        },
+        {
+          "id": "vest",
+          "type": "checkbox",
+          "label": "Reflektif Yelek",
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": "Riskler",
+      "fields": [
+        {
+          "id": "guardrails",
+          "type": "radio",
+          "label": "Korkuluk Durumu",
+          "options": [
+            "Mevcut",
+            "Eksik",
+            "Hasarli"
+          ]
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "label": "Açiklama",
+          "multiline": true
+        }
+      ]
+    }
+  ]
+}
