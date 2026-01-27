@@ -15,30 +15,30 @@ class DocumentsHubView extends StatefulWidget {
 }
 
 class _DocumentsHubViewState extends State<DocumentsHubView> {
-  String _filter = 'TÃ¼mÃ¼';
+  String _filter = 'Tümü';
 
   final List<String> _filters = const [
-    'TÃ¼mÃ¼',
-    'Risk Analizi',
-    'Acil Durum',
-    'YÄ±llÄ±k Rapor',
-    'EÄŸitim PlanÄ±',
-    'KKD Zimmet',
+    'Tümü',
+    'Risk Değerlendirmesi',
+    'Acil Durum Planı',
+    'Yıllık Rapor',
+    'Eğitim Planı',
+    'KKD Teslim Formu',
   ];
 
   @override
   Widget build(BuildContext context) {
     final documents = [
-      _DocumentCardData('Risk Analizi', 'A Blok Åžantiyesi', DateTime.now().add(const Duration(days: 18))),
-      _DocumentCardData('Acil Durum Eylem PlanÄ±', 'B Blok Åžantiyesi', DateTime.now().add(const Duration(days: 42))),
-      _DocumentCardData('YÄ±llÄ±k Rapor', 'Merkez Ofis', DateTime.now().add(const Duration(days: 96))),
-      _DocumentCardData('EÄŸitim PlanÄ±', 'A Blok Åžantiyesi', DateTime.now().add(const Duration(days: 12))),
-      _DocumentCardData('KKD Zimmet Formu', 'B Blok Åžantiyesi', DateTime.now().add(const Duration(days: 30))),
+      _DocumentCardData('Risk Değerlendirme Raporu', 'A Blok Şantiyesi', DateTime.now().add(const Duration(days: 18))),
+      _DocumentCardData('Acil Durum Eylem Planı', 'B Blok Şantiyesi', DateTime.now().add(const Duration(days: 42))),
+      _DocumentCardData('İSG Yıllık Faaliyet Raporu', 'Merkez Ofis', DateTime.now().add(const Duration(days: 96))),
+      _DocumentCardData('Yıllık Eğitim Planı', 'A Blok Şantiyesi', DateTime.now().add(const Duration(days: 12))),
+      _DocumentCardData('KKD Teslim/Tesellüm Formu', 'B Blok Şantiyesi', DateTime.now().add(const Duration(days: 30))),
     ];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Evrak Takibi'),
+        title: const Text('Doküman Yönetim Merkezi'),
         actions: [
           IconButton(
             onPressed: () => _showNewDocumentSheet(context),
@@ -81,7 +81,7 @@ class _DocumentsHubViewState extends State<DocumentsHubView> {
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            Text('Aktif Evraklar', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+            Text('Aktif Doküman Listesi', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
             const SizedBox(height: AppSpacing.sm),
             ...documents.map((doc) => _DocumentCard(data: doc)),
             const SizedBox(height: AppSpacing.xxxl),
@@ -106,13 +106,13 @@ class _DocumentsHubViewState extends State<DocumentsHubView> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Yeni Evrak', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+              Text('Yeni Doküman Kaydı', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
               const SizedBox(height: AppSpacing.md),
-              _DocTypeTile('Risk Analizi'),
-              _DocTypeTile('Acil Durum Eylem PlanÄ±'),
-              _DocTypeTile('YÄ±llÄ±k Rapor'),
-              _DocTypeTile('EÄŸitim PlanÄ±'),
-              _DocTypeTile('KKD Zimmet Formu'),
+              _DocTypeTile('Risk Değerlendirmesi'),
+              _DocTypeTile('Acil Durum Eylem Planı'),
+              _DocTypeTile('İSG Yıllık Raporu'),
+              _DocTypeTile('Eğitim Planı'),
+              _DocTypeTile('KKD Teslim/Tesellüm Formu'),
             ],
           ),
         );
@@ -151,9 +151,9 @@ class _OverviewCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Evrak Kontrol Merkezi', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+                Text('Doküman Kontrol Merkezi', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
                 const SizedBox(height: AppSpacing.xs),
-                Text('Otomatik sÃ¼re hesaplama ve bildirim', style: TextStyle(color: context.textSecondary)),
+                Text('Otomatik periyodik izleme ve bildirim', style: TextStyle(color: context.textSecondary)),
               ],
             ),
           ),
@@ -182,7 +182,7 @@ class _DocTypeTile extends StatelessWidget {
         HapticFeedback.selectionClick();
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Demo: $title oluÅŸturuldu.')),
+          SnackBar(content: Text('$title için yeni kayıt oluşturuldu.')),
         );
       },
     );
@@ -255,7 +255,7 @@ class _DocumentCard extends StatelessWidget {
                 Text('Kalan', style: TextStyle(color: context.textSecondary, fontSize: 11)),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  '$daysLeft gÃ¼n',
+                  '$daysLeft gün',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     color: warning ? Theme.of(context).colorScheme.error : context.textPrimary,

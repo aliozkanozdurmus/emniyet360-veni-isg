@@ -64,7 +64,7 @@ class DashboardView extends StatelessWidget {
                               DropdownButtonHideUnderline(
                                 child: DropdownButton<String>(
                                   isDense: true,
-                                  value: 'A Blok Åžantiyesi',
+                                  value: 'A Blok Şantiyesi',
                                   dropdownColor: context.surfaceVariant,
                                   iconEnabledColor: context.textSecondary,
                                   style: TextStyle(
@@ -73,12 +73,12 @@ class DashboardView extends StatelessWidget {
                                   ),
                                   items: const [
                                     DropdownMenuItem(
-                                      value: 'A Blok Åžantiyesi',
-                                      child: Text('A Blok Åžantiyesi'),
+                                      value: 'A Blok Şantiyesi',
+                                      child: Text('A Blok Şantiyesi'),
                                     ),
                                     DropdownMenuItem(
-                                      value: 'B Blok Åžantiyesi',
-                                      child: Text('B Blok Åžantiyesi'),
+                                      value: 'B Blok Şantiyesi',
+                                      child: Text('B Blok Şantiyesi'),
                                     ),
                                     DropdownMenuItem(
                                       value: 'Merkez Ofis',
@@ -179,9 +179,9 @@ class _Scorecards extends StatelessWidget {
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: const [
-          _Scorecard(title: 'Kazasızlık Gün', value: '128'),
-          _Scorecard(title: 'Bekleyen Görev', value: '7'),
-          _Scorecard(title: 'Düzeltici Faaliyet', value: '3'),
+          _Scorecard(title: 'Kazasız İş Günü', value: '128'),
+          _Scorecard(title: 'Bekleyen Görevler', value: '7'),
+          _Scorecard(title: 'DÖF (Düzeltici Önleyici Faaliyet)', value: '3'),
         ],
       ),
     );
@@ -232,8 +232,8 @@ class _ComplianceBento extends StatelessWidget {
             Expanded(
               child: _BentoTile(
                 height: 160,
-                title: 'Evrak Takibi',
-                subtitle: 'SÃ¼re yÃ¶netimi',
+                title: 'Dokümantasyon Yönetimi',
+                subtitle: 'Süreç Takibi',
                 icon: Icons.folder_open,
                 onTap: () => context.push('/documents-hub'),
               ),
@@ -244,16 +244,16 @@ class _ComplianceBento extends StatelessWidget {
                 children: [
                   _BentoTile(
                     height: 76,
-                    title: 'Firma Ekle',
-                    subtitle: 'PortfÃ¶y',
+                    title: 'Yeni Firma Kaydı',
+                    subtitle: 'Paydaş Yönetimi',
                     icon: Icons.apartment_outlined,
                     onTap: () => context.push('/company-hub'),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   _BentoTile(
                     height: 76,
-                    title: 'Takvim',
-                    subtitle: 'HatÄ±rlatmalar',
+                    title: 'İSG Takvimi',
+                    subtitle: 'Periyodik Kontroller',
                     icon: Icons.calendar_today_outlined,
                     onTap: () => context.push('/compliance-calendar'),
                   ),
@@ -327,7 +327,7 @@ class _AnalyticsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: const [
-        Text('Performans AnalitiÄŸi', style: TextStyle(fontWeight: FontWeight.w600)),
+        Text('Performans Analitiği', style: TextStyle(fontWeight: FontWeight.w600)),
         SizedBox(height: AppSpacing.sm),
         _TrendChartCard(),
         SizedBox(height: AppSpacing.md),
@@ -364,9 +364,9 @@ class _TrendChartCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('GÃ¼venlik Skoru', style: TextStyle(fontWeight: FontWeight.w600)),
+          const Text('İSG Güvenlik Skoru', style: TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: AppSpacing.xs),
-          Text('Son 7 gÃ¼n trendi', style: TextStyle(color: context.textSecondary, fontSize: 12)),
+          Text('Son 7 günlük trend', style: TextStyle(color: context.textSecondary, fontSize: 12)),
           const SizedBox(height: AppSpacing.md),
           SizedBox(
             height: 140,
@@ -440,9 +440,9 @@ class _ComplianceChartCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Uyum Skoru DaÄŸÄ±lÄ±mÄ±', style: TextStyle(fontWeight: FontWeight.w600)),
+          const Text('İSG Uyumluluk Dağılımı', style: TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: AppSpacing.xs),
-          Text('Åžantiye bazÄ±nda', style: TextStyle(color: context.textSecondary, fontSize: 12)),
+          Text('Saha bazlı analiz', style: TextStyle(color: context.textSecondary, fontSize: 12)),
           const SizedBox(height: AppSpacing.md),
           SizedBox(
             height: 140,

@@ -40,7 +40,7 @@ class _NoiseMeterViewState extends State<NoiseMeterView> with SingleTickerProvid
     final accent = isHigh ? scheme.error : AppColors.primary;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('GÃ¼rÃ¼ltÃ¼ Ã–lÃ§er')),
+      appBar: AppBar(title: const Text('Gürültü Seviyesi Ölçümü')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.noiseMeter,
@@ -57,7 +57,7 @@ class _NoiseMeterViewState extends State<NoiseMeterView> with SingleTickerProvid
               ),
               child: Column(
                 children: [
-                  Text('Ortam GÃ¼rÃ¼ltÃ¼sÃ¼', style: TextStyle(color: context.textSecondary)),
+                  Text('Anlık Ortam Gürültüsü', style: TextStyle(color: context.textSecondary)),
                   const SizedBox(height: AppSpacing.md),
                   _RadialGauge(value: _db, color: accent),
                   const SizedBox(height: AppSpacing.md),
@@ -67,9 +67,9 @@ class _NoiseMeterViewState extends State<NoiseMeterView> with SingleTickerProvid
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    isHigh ? 'YÃ¼ksek seviye' : 'Normal seviye',
-                    style: TextStyle(color: context.textSecondary),
-                  ),
+                     isHigh ? 'Kritik Seviye' : 'Güvenli Seviye',
+                     style: TextStyle(color: context.textSecondary),
+                   ),
                   const SizedBox(height: AppSpacing.lg),
                   _WaveformBar(value: _db / 120, color: accent),
                 ],
@@ -99,8 +99,8 @@ class _NoiseMeterViewState extends State<NoiseMeterView> with SingleTickerProvid
                   Expanded(
                     child: Text(
                       isHigh
-                          ? '85 dB Ã¼zeri tespit edildi. KulaklÄ±k takmanÄ±z Ã¶nerilir.'
-                          : 'GÃ¼rÃ¼ltÃ¼ seviyesi gÃ¼venli aralÄ±kta.',
+                          ? '85 dB üzerine çıkıldı. Kulak koruyucu donanım kullanılması zorunludur.'
+                          : 'Gürültü düzeyi güvenli çalışma aralığındadır.',
                       style: TextStyle(color: context.textPrimary),
                     ),
                   ),

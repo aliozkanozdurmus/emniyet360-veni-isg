@@ -40,7 +40,7 @@ class _NearMissViewState extends State<NearMissView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ramak Kala')),
+      appBar: AppBar(title: const Text('Ramak Kala Olay Bildirimi')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.nearMiss,
@@ -48,14 +48,14 @@ class _NearMissViewState extends State<NearMissView> {
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
-            const TextField(decoration: InputDecoration(labelText: 'Kısa Açıklama')),
+            const TextField(decoration: InputDecoration(labelText: 'Olay Özeti')),
             const SizedBox(height: AppSpacing.sm),
-            const TextField(maxLines: 3, decoration: InputDecoration(labelText: 'Detaylar')),
+            const TextField(maxLines: 4, decoration: InputDecoration(labelText: 'Ramak Kala Olay Detayları')),
             const SizedBox(height: AppSpacing.lg),
             ElevatedButton.icon(
               onPressed: _pickMedia,
               icon: const Icon(Icons.add_a_photo_outlined),
-              label: const Text('Medya Ekle'),
+              label: const Text('Dosya/Medya Ekle'),
             ),
             const SizedBox(height: AppSpacing.md),
             if (_media.isNotEmpty)

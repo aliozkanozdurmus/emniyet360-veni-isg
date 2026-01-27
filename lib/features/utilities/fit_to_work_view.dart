@@ -52,7 +52,7 @@ class _FitToWorkViewState extends State<FitToWorkView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Fit-to-Work Testi')),
+      appBar: AppBar(title: const Text('Çalışmaya Uygunluk Testi')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.fitToWork,
@@ -62,9 +62,9 @@ class _FitToWorkViewState extends State<FitToWorkView> {
             children: [
               Row(
                 children: [
-                  Text('Süre: $_secondsLeft sn', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+                  Text('Kalan Süre: $_secondsLeft sn', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
                   const Spacer(),
-                  Text('Skor: $_score', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+                  Text('Reaksiyon Skoru: $_score', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
@@ -106,7 +106,7 @@ class _FitToWorkViewState extends State<FitToWorkView> {
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              ElevatedButton(onPressed: _startTest, child: const Text('Testi Başlat')),
+              ElevatedButton(onPressed: _startTest, child: const Text('Ölçümü Başlat')),
             ],
           ),
         ),

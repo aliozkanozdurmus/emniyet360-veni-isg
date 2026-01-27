@@ -31,7 +31,7 @@ class _RiskMatrixViewState extends State<RiskMatrixView> {
             _RiskBentoRow(score: _score),
             _ScoreCard(score: _score),
             const SizedBox(height: AppSpacing.lg),
-            Text('Åžiddet: $_severity', style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text('Şiddet (S): $_severity', style: const TextStyle(fontWeight: FontWeight.w600)),
             Slider(
               value: _severity.toDouble(),
               min: 1,
@@ -40,7 +40,7 @@ class _RiskMatrixViewState extends State<RiskMatrixView> {
               label: '$_severity',
               onChanged: (value) => setState(() => _severity = value.round()),
             ),
-            Text('OlasÄ±lÄ±k: $_likelihood', style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text('Olasılık (O): $_likelihood', style: const TextStyle(fontWeight: FontWeight.w600)),
             Slider(
               value: _likelihood.toDouble(),
               min: 1,
@@ -82,7 +82,7 @@ class _ScoreCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Text('Risk PuanÄ±', style: TextStyle(fontWeight: FontWeight.w600)),
+          const Text('Risk Puanı (RxS)', style: TextStyle(fontWeight: FontWeight.w600)),
           const Spacer(),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),

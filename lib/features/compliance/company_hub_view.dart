@@ -12,14 +12,14 @@ class CompanyHubView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final companies = [
-      _CompanyCardData('A Blok Åžantiyesi', 'Konut Projesi', 18, 92),
-      _CompanyCardData('B Blok Åžantiyesi', 'EndÃ¼striyel Tesis', 12, 86),
-      _CompanyCardData('Merkez Ofis', 'YÃ¶netim', 8, 96),
+      _CompanyCardData('A Blok Şantiyesi', 'Konut Projesi', 18, 92),
+      _CompanyCardData('B Blok Şantiyesi', 'Endüstriyel Tesis', 12, 86),
+      _CompanyCardData('Merkez Ofis', 'Yönetim', 8, 96),
     ];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Firmalar'),
+        title: const Text('Paydaş ve Firma Yönetimi'),
         actions: [
           IconButton(
             onPressed: () => _showAddCompanySheet(context),
@@ -36,7 +36,7 @@ class CompanyHubView extends StatelessWidget {
           children: [
             _HeaderCard(onAdd: () => _showAddCompanySheet(context)),
             const SizedBox(height: AppSpacing.lg),
-            Text('Aktif Firmalar', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+            Text('Kayıtlı Paydaşlar', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
             const SizedBox(height: AppSpacing.sm),
             ...companies.map((company) => _CompanyCard(data: company)),
             const SizedBox(height: AppSpacing.xxxl),
@@ -62,20 +62,21 @@ class CompanyHubView extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Firma Ekle', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+              Text('Yeni Paydaş Kaydı', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
               const SizedBox(height: AppSpacing.md),
-              const TextField(decoration: InputDecoration(labelText: 'Firma AdÄ±')),
+              const TextField(decoration: InputDecoration(labelText: 'Firma/Kurum Ünvanı')),
               const SizedBox(height: AppSpacing.md),
-              const TextField(decoration: InputDecoration(labelText: 'Lokasyon')),
+              const TextField(decoration: InputDecoration(labelText: 'Mahal/Lokasyon')),
               const SizedBox(height: AppSpacing.lg),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
                     HapticFeedback.selectionClick();
+                    final messenger = ScaffoldMessenger.of(context);
                     Navigator.pop(context);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Demo: Firma oluÅŸturuldu.')),
+                    messenger.showSnackBar(
+                      const SnackBar(content: Text('Yeni paydaş kaydı başarıyla oluşturuldu.')),
                     );
                   },
                   child: const Text('Kaydet'),
@@ -119,9 +120,9 @@ class _HeaderCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Firma PortfÃ¶yÃ¼', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+                Text('Paydaş Portföyü', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
                 const SizedBox(height: AppSpacing.xs),
-                Text('Evrak ve eÄŸitim sÃ¼reÃ§lerini tek panelde yÃ¶netin', style: TextStyle(color: context.textSecondary)),
+                Text('Dokümantasyon ve eğitim süreçlerini yönetin', style: TextStyle(color: context.textSecondary)),
               ],
             ),
           ),
@@ -184,7 +185,7 @@ class _CompanyCard extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text('${data.documents} evrak', style: TextStyle(color: context.textSecondary, fontSize: 12)),
+              Text('${data.documents} doküman', style: TextStyle(color: context.textSecondary, fontSize: 12)),
               const SizedBox(height: AppSpacing.xs),
               Text('%${data.score}', style: TextStyle(fontWeight: FontWeight.w700, color: context.textPrimary)),
             ],
@@ -194,4 +195,3 @@ class _CompanyCard extends StatelessWidget {
     );
   }
 }
-

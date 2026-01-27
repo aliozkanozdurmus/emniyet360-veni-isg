@@ -48,7 +48,7 @@ class _AccidentReportViewState extends State<AccidentReportView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Kaza Bildirimi')),
+      appBar: AppBar(title: const Text('İş Kazası / Olay Bildirimi')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.accident,
@@ -67,29 +67,29 @@ class _AccidentReportViewState extends State<AccidentReportView> {
           },
           steps: [
             Step(
-              title: const Text('Yer'),
-              content: TextField(decoration: const InputDecoration(labelText: 'Olay Yeri')),
+              title: const Text('Mahal'),
+              content: TextField(decoration: const InputDecoration(labelText: 'Olayın Gerçekleştiği Bölüm/Mahal')),
               isActive: _currentStep >= 0,
             ),
             Step(
-              title: const Text('Kişi'),
-              content: TextField(decoration: const InputDecoration(labelText: 'İlgili Kişi')),
+              title: const Text('Mağdur/Tanık'),
+              content: TextField(decoration: const InputDecoration(labelText: 'Etkilenen veya Tanıklık Eden Kişi')),
               isActive: _currentStep >= 1,
             ),
             Step(
-              title: const Text('Olay'),
+              title: const Text('Olay Niteliği'),
               content: Column(
                 children: [
-                  TextField(
+                   TextField(
                     controller: _incidentController,
                     maxLines: 4,
-                    decoration: const InputDecoration(labelText: 'Olay Açıklaması'),
+                    decoration: const InputDecoration(labelText: 'Olayın Oluş Şekli ve Kök Neden Bulguları'),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   OutlinedButton.icon(
                     onPressed: _toggleListening,
                     icon: Icon(_listening ? Icons.stop : Icons.mic_none),
-                    label: Text(_listening ? 'Dinlemeyi Durdur' : 'Konuşarak Yazdır'),
+                    label: Text(_listening ? 'Sesli Girişi Durdur' : 'Sesli Bildirim (Speech-to-Text)'),
                   ),
                 ],
               ),

@@ -23,7 +23,7 @@ class FieldOperationsView extends StatelessWidget {
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 const SizedBox(height: AppSpacing.md),
-                _SectionTitle('HÄ±zlÄ± Ä°ÅŸ AkÄ±ÅŸÄ±'),
+                _SectionTitle('Hızlı İş Akışı'),
                 const SizedBox(height: AppSpacing.sm),
                 SizedBox(
                   height: 140,
@@ -31,26 +31,26 @@ class FieldOperationsView extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                     children: [
                       _QuickCard(
-                        title: 'Denetim BaÅŸlat',
-                        subtitle: 'Åžablon seÃ§',
+                        title: 'Saha Denetimi',
+                        subtitle: 'Denetim başlat',
                         icon: Icons.play_circle_outline,
                         onTap: () => context.push('/inspection/select'),
                       ),
                       _QuickCard(
-                        title: 'Risk Analizi',
-                        subtitle: 'Yeni kayÄ±t',
+                        title: 'Risk Değerlendirmesi',
+                        subtitle: 'Yeni analiz',
                         icon: Icons.assessment_outlined,
                         onTap: () => context.push('/risk/list'),
                       ),
                       _QuickCard(
-                        title: 'Ä°ÅŸ Ä°zni',
-                        subtitle: 'Form aÃ§',
+                        title: 'Çalışma İzinleri',
+                        subtitle: 'PTW (İzin) formu',
                         icon: Icons.assignment_outlined,
                         onTap: () => context.push('/permit'),
                       ),
                       _QuickCard(
-                        title: 'QR Tara',
-                        subtitle: 'VarlÄ±k',
+                        title: 'Varlık/Ekipman Tara',
+                        subtitle: 'QR okuyucu',
                         icon: Icons.qr_code_scanner,
                         onTap: () => context.push('/qr-scanner'),
                       ),
@@ -58,15 +58,15 @@ class FieldOperationsView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                _SectionTitle('Firma & Evrak'),
+                _SectionTitle('Paydaş & Dokümantasyon'),
                 const SizedBox(height: AppSpacing.sm),
                 Row(
                   children: [
                     Expanded(
                       child: _BentoCard(
                         height: 170,
-                        title: 'Firma Ekle',
-                        subtitle: 'Yeni kayÄ±t oluÅŸtur',
+                        title: 'Yeni Paydaş Kaydı',
+                        subtitle: 'Sözleşmeli firma/alt işveren',
                         icon: Icons.apartment_outlined,
                         onTap: () => context.push('/company-hub'),
                       ),
@@ -77,16 +77,16 @@ class FieldOperationsView extends StatelessWidget {
                         children: [
                           _BentoCard(
                             height: 80,
-                            title: 'Evrak Takibi',
-                            subtitle: 'SÃ¼reler',
+                            title: 'Belge Yönetimi',
+                            subtitle: 'Periyodik kontroller',
                             icon: Icons.folder_open,
                             onTap: () => context.push('/documents-hub'),
                           ),
                           const SizedBox(height: AppSpacing.md),
                           _BentoCard(
                             height: 80,
-                            title: 'Takvim',
-                            subtitle: 'HatÄ±rlatmalar',
+                            title: 'İSG Takvimi',
+                            subtitle: 'Ajanda ve hatırlatıcılar',
                             icon: Icons.calendar_today_outlined,
                             onTap: () => context.push('/compliance-calendar'),
                           ),
@@ -96,7 +96,7 @@ class FieldOperationsView extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                _SectionTitle('Operasyon ModÃ¼lleri'),
+                _SectionTitle('Operasyonel Modüller'),
                 const SizedBox(height: AppSpacing.sm),
                 GridView.count(
                   shrinkWrap: true,
@@ -107,29 +107,29 @@ class FieldOperationsView extends StatelessWidget {
                   childAspectRatio: 1.25,
                   children: [
                     _ModuleTile(
-                      title: 'Onay Bekleyenler',
+                      title: 'Onay Bekleyen İzinler',
                       icon: Icons.approval_outlined,
                       onTap: () => context.push('/permit-approval'),
                     ),
                     _ModuleTile(
-                      title: 'Ekipman DetayÄ±',
+                      title: 'Envanter ve Ekipman',
                       icon: Icons.inventory_2_outlined,
                       onTap: () => context.push('/asset/detail'),
                     ),
                     _ModuleTile(
-                      title: 'KKD Zimmet',
+                      title: 'KKD Teslim/Zimmet',
                       icon: Icons.badge_outlined,
                       onTap: () => context.push('/ppe-assignment'),
                     ),
                     _ModuleTile(
-                      title: 'SaÄŸlÄ±k KayÄ±tlarÄ±',
+                      title: 'Sağlık Kayıtları',
                       icon: Icons.monitor_heart_outlined,
                       onTap: () => context.push('/health-records'),
                     ),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                _SectionTitle('Operasyon AraÃ§larÄ±'),
+                _SectionTitle('Ölçüm ve Saha Araçları'),
                 const SizedBox(height: AppSpacing.sm),
                 SizedBox(
                   height: 120,
@@ -137,26 +137,26 @@ class FieldOperationsView extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                     children: [
                       _QuickCard(
-                        title: 'GÃ¼rÃ¼ltÃ¼ Ã–lÃ§er',
-                        subtitle: 'dB analizi',
+                        title: 'Gürültü Ölçer',
+                        subtitle: 'dB düzey analizi',
                         icon: Icons.graphic_eq,
                         onTap: () => context.push('/noise-meter'),
                       ),
                       _QuickCard(
-                        title: 'ZiyaretÃ§i KartÄ±',
-                        subtitle: 'Kiosk',
+                        title: 'Ziyaretçi Yönetimi',
+                        subtitle: 'Giriş/Çıkış kayıt',
                         icon: Icons.badge_outlined,
                         onTap: () => context.push('/visitor-pass'),
                       ),
                       _QuickCard(
-                        title: 'Vardiya Defteri',
-                        subtitle: 'Teslim',
+                        title: 'Vardiya Teslimi',
+                        subtitle: 'Handover raporu',
                         icon: Icons.assignment_outlined,
                         onTap: () => context.push('/shift-handover'),
                       ),
                       _QuickCard(
-                        title: 'Toplanma YoklamasÄ±',
-                        subtitle: 'Acil durum',
+                        title: 'Acil Durum Yoklaması',
+                        subtitle: 'Toplanma merkezi',
                         icon: Icons.location_on_outlined,
                         onTap: () => context.push('/assembly-point'),
                       ),

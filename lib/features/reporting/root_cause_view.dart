@@ -21,7 +21,7 @@ class _RootCauseViewState extends State<RootCauseView> {
     setState(() {
       _aiSuggestions
         ..clear()
-        ..addAll(['Ekipman bakımı yetersiz', 'Eğitim eksik', 'Prosedür ihlali']);
+        ..addAll(['Periyodik bakım eksikliği tespit edildi', 'Çalışan İSG eğitimi güncellemesi gerekiyor', 'Standart Operasyon Prosedürü (SOP) ihlali']);
     });
   }
 
@@ -39,7 +39,7 @@ class _RootCauseViewState extends State<RootCauseView> {
             ElevatedButton.icon(
               onPressed: _loadSuggestions,
               icon: const Icon(Icons.auto_awesome),
-              label: const Text('AI Önerileri'),
+              label: const Text('Yapay Zeka Destekli Analiz'),
             ),
             const SizedBox(height: AppSpacing.md),
             Wrap(
@@ -56,24 +56,24 @@ class _RootCauseViewState extends State<RootCauseView> {
             ),
             const SizedBox(height: AppSpacing.lg),
             const ExpansionTile(
-              title: Text('İnsan'),
+              title: Text('İnsan Faktörü'),
               children: [
-                ListTile(title: Text('Deneyim eksikliği')),
-                ListTile(title: Text('Yorgunluk')),
+                ListTile(title: Text('Yetkinlik/Deneyim eksikliği')),
+                ListTile(title: Text('Yorgunluk/Uykusuzluk')),
               ],
             ),
             const ExpansionTile(
-              title: Text('Ekipman'),
+              title: Text('Ekipman Kaynaklı'),
               children: [
-                ListTile(title: Text('Bakım eksik')),
-                ListTile(title: Text('Kullanım hatası')),
+                ListTile(title: Text('Periyodik kontrol eksikliği')),
+                ListTile(title: Text('Hatalı kullanım/Manipülasyon')),
               ],
             ),
             const ExpansionTile(
-              title: Text('Çevre'),
+              title: Text('Çevresel Koşullar'),
               children: [
-                ListTile(title: Text('Zemin kaygan')),
-                ListTile(title: Text('Aydınlatma yetersiz')),
+                ListTile(title: Text('Düzensiz/Kaygan saha zemini')),
+                ListTile(title: Text('Yetersiz/Uygunsuz aydınlatma')),
               ],
             ),
           ],

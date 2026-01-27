@@ -11,14 +11,14 @@ class ComplianceCalendarView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      _CalendarItem('Risk Analizi', 'A Blok Åžantiyesi', DateTime.now().add(const Duration(days: 18))),
-      _CalendarItem('YangÄ±n KontrolÃ¼', 'B Blok Åžantiyesi', DateTime.now().add(const Duration(days: 22))),
-      _CalendarItem('YÄ±llÄ±k Rapor', 'Merkez Ofis', DateTime.now().add(const Duration(days: 40))),
-      _CalendarItem('EÄŸitim SÃ¼resi', 'A Blok Åžantiyesi', DateTime.now().add(const Duration(days: 9))),
+      _CalendarItem('Risk Değerlendirme Yenileme', 'A Blok Şantiyesi', DateTime.now().add(const Duration(days: 18))),
+      _CalendarItem('Yangın Tesisatı Periyodik Kontrol', 'B Blok Şantiyesi', DateTime.now().add(const Duration(days: 22))),
+      _CalendarItem('İSG Yıllık Eğitim Planı', 'Merkez Ofis', DateTime.now().add(const Duration(days: 40))),
+      _CalendarItem('İlkyardımcı Sertifika Yenileme', 'A Blok Şantiyesi', DateTime.now().add(const Duration(days: 9))),
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Uyum Takvimi')),
+      appBar: AppBar(title: const Text('İSG Uyumluluk Takvimi')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.calendar,
@@ -28,7 +28,7 @@ class ComplianceCalendarView extends StatelessWidget {
           children: [
             _CalendarHeader(),
             const SizedBox(height: AppSpacing.lg),
-            Text('YaklaÅŸan Tarihler', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+            Text('Yaklaşan Terminler', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
             const SizedBox(height: AppSpacing.sm),
             ...items.map((item) => _CalendarCard(item: item)),
             const SizedBox(height: AppSpacing.xxxl),
@@ -65,9 +65,9 @@ class _CalendarHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Takvim & HatÄ±rlatmalar', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+                Text('Takvim ve Bildirimler', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
                 const SizedBox(height: AppSpacing.xs),
-                Text('Evrak ve eÄŸitim sÃ¼releri otomatik hesaplanÄ±r', style: TextStyle(color: context.textSecondary)),
+                Text('Doküman ve eğitim süreleri otomatik takip edilir', style: TextStyle(color: context.textSecondary)),
               ],
             ),
           ),
@@ -137,7 +137,7 @@ class _CalendarCard extends StatelessWidget {
               Text('Kalan', style: TextStyle(color: context.textSecondary, fontSize: 11)),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                '$daysLeft gÃ¼n',
+                '$daysLeft gün',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
                   color: isUrgent ? Theme.of(context).colorScheme.error : context.textPrimary,
