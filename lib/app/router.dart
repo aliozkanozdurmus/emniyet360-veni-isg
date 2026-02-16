@@ -108,7 +108,7 @@ final goRouterProvider = Provider<GoRouter>((_) {
         path: '/inspection/form/:category',
         pageBuilder: (context, state) {
           final category = Uri.decodeComponent(
-            state.pathParameters['category'] ?? 'Genel',
+            state.pathParameters['category'] ?? 'General',
           );
           return _fadePage(InspectionFormView(category: category), state);
         },

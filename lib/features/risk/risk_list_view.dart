@@ -44,7 +44,7 @@ class _RiskListViewState extends State<RiskListView> {
     setState(() => _isLoading = true);
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final start = _page * 20;
-    final newItems = List.generate(20, (index) => 'Risk Kaydı #${start + index + 1}');
+    final newItems = List.generate(20, (index) => 'Risk Record #${start + index + 1}');
     setState(() {
       _items.addAll(newItems);
       _page++;
@@ -64,7 +64,7 @@ class _RiskListViewState extends State<RiskListView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Risk Listesi'),
+        title: const Text('Risk List'),
         actions: [
           IconButton(
             onPressed: () {
@@ -98,7 +98,7 @@ class _RiskListViewState extends State<RiskListView> {
                   }
                   return ListTile(
                     title: Text(_items[index]),
-                    subtitle: Text('Orta seviye risk', style: TextStyle(color: context.textSecondary)),
+                    subtitle: Text('Medium risk level', style: TextStyle(color: context.textSecondary)),
                     trailing: Icon(Icons.chevron_right, color: context.textSecondary),
                   );
                 },
@@ -147,7 +147,7 @@ class _RiskSummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Risk Dağılımı', style: TextStyle(fontWeight: FontWeight.w600)),
+          const Text('Risk Distribution', style: TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
@@ -167,11 +167,11 @@ class _RiskSummaryCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _LegendItem(label: 'Yüksek (12)', color: scheme.error),
+                    _LegendItem(label: 'High (12)', color: scheme.error),
                     const SizedBox(height: AppSpacing.xs),
-                    _LegendItem(label: 'Orta (34)', color: scheme.tertiary),
+                    _LegendItem(label: 'Medium (34)', color: scheme.tertiary),
                     const SizedBox(height: AppSpacing.xs),
-                    _LegendItem(label: 'Düşük (54)', color: scheme.primary),
+                    _LegendItem(label: 'Low (54)', color: scheme.primary),
                   ],
                 ),
               ),

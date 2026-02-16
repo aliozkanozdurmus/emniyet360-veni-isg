@@ -9,25 +9,25 @@ class ShiftHandoverView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Vardiya Teslim')),
+      appBar: AppBar(title: const Text('Shift Handover')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.shiftHandover,
         child: ListView(
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           padding: const EdgeInsets.all(AppSpacing.md),
-          children: [
-            const Text('Devam Eden Riskli İşler', style: TextStyle(fontWeight: FontWeight.w600)),
-            const SizedBox(height: AppSpacing.sm),
-            const ListTile(title: Text('Kazan bakımı sürüyor')),
-            const SizedBox(height: AppSpacing.md),
-            const Text('LOTO Makineler', style: TextStyle(fontWeight: FontWeight.w600)),
-            const SizedBox(height: AppSpacing.sm),
-            const ListTile(title: Text('Pres hattı kilitli')),
-            const SizedBox(height: AppSpacing.md),
-            const TextField(
+          children: const [
+            Text('Ongoing High-Risk Work', style: TextStyle(fontWeight: FontWeight.w600)),
+            SizedBox(height: AppSpacing.sm),
+            ListTile(title: Text('Boiler maintenance ongoing')),
+            SizedBox(height: AppSpacing.md),
+            Text('LOTO Machines', style: TextStyle(fontWeight: FontWeight.w600)),
+            SizedBox(height: AppSpacing.sm),
+            ListTile(title: Text('Press line locked')),
+            SizedBox(height: AppSpacing.md),
+            TextField(
               maxLines: 3,
-              decoration: InputDecoration(labelText: 'Sesli Not / Ek Bilgi'),
+              decoration: InputDecoration(labelText: 'Voice Note / Additional Info'),
             ),
           ],
         ),

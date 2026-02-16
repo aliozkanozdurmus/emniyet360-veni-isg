@@ -75,11 +75,11 @@ class _PpeAssignmentViewState extends State<PpeAssignmentView> {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Text('KKD Zimmet Formu', style: pw.TextStyle(fontSize: 20)),
+              pw.Text('PPE Assignment Form', style: pw.TextStyle(fontSize: 20)),
               pw.SizedBox(height: 12),
-              pw.Text('Barkod: ${_barcodeController.text}'),
+              pw.Text('Barcode: ${_barcodeController.text}'),
               pw.SizedBox(height: 24),
-              pw.Text('İmza:'),
+              pw.Text('Signature:'),
               if (signature != null) pw.Image(pw.MemoryImage(signature), width: 200, height: 80),
             ],
           );
@@ -92,14 +92,14 @@ class _PpeAssignmentViewState extends State<PpeAssignmentView> {
     await file.writeAsBytes(await doc.save());
 
     await SharePlus.instance.share(
-      ShareParams(text: 'KKD Zimmet PDF', files: [XFile(file.path)]),
+      ShareParams(text: 'PPE Assignment PDF', files: [XFile(file.path)]),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('KKD Zimmet')),
+      appBar: AppBar(title: const Text('PPE Assignment')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.ppeAssignment,
@@ -110,7 +110,7 @@ class _PpeAssignmentViewState extends State<PpeAssignmentView> {
             TextField(
               controller: _barcodeController,
               decoration: InputDecoration(
-                labelText: 'Barkod',
+                labelText: 'Barcode',
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.qr_code_scanner),
                   onPressed: _scanBarcode,
@@ -118,7 +118,7 @@ class _PpeAssignmentViewState extends State<PpeAssignmentView> {
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
-            const Text('Dijital İmza', style: TextStyle(fontWeight: FontWeight.w600)),
+            const Text('Digital Signature', style: TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: AppSpacing.sm),
             Container(
               height: 160,
@@ -138,14 +138,14 @@ class _PpeAssignmentViewState extends State<PpeAssignmentView> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => _signatureController.clear(),
-                    child: const Text('Temizle'),
+                    child: const Text('Clear'),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: _exportPdf,
-                    child: const Text('PDF Oluştur'),
+                    child: const Text('Generate PDF'),
                   ),
                 ),
               ],

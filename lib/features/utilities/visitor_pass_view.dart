@@ -31,10 +31,10 @@ class _VisitorPassViewState extends State<VisitorPassView> {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('QR Bilet'),
-        content: const Text('Ziyaretçi QR bileti oluşturuldu.'),
+        title: const Text('QR Pass'),
+        content: const Text('Visitor QR pass created.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Tamam')),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK')),
         ],
       ),
     );
@@ -43,7 +43,7 @@ class _VisitorPassViewState extends State<VisitorPassView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ziyaretçi Kartı')),
+      appBar: AppBar(title: const Text('Visitor Pass')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.visitorPass,
@@ -51,7 +51,7 @@ class _VisitorPassViewState extends State<VisitorPassView> {
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
-            Text('Kiosk Modu', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+            Text('Kiosk Mode', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
             const SizedBox(height: AppSpacing.sm),
             Container(
               height: 180,
@@ -60,10 +60,10 @@ class _VisitorPassViewState extends State<VisitorPassView> {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: context.outline),
               ),
-              child: Center(child: Text('İSG Kuralları Videosu', style: TextStyle(color: context.textSecondary))),
+              child: Center(child: Text('OHS Rules Video', style: TextStyle(color: context.textSecondary))),
             ),
             const SizedBox(height: AppSpacing.lg),
-            Text('Dijital İmza', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+            Text('Digital Signature', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
             const SizedBox(height: AppSpacing.sm),
             Container(
               height: 140,
@@ -75,7 +75,7 @@ class _VisitorPassViewState extends State<VisitorPassView> {
               child: Signature(controller: _signatureController, backgroundColor: context.surfaceVariant),
             ),
             const SizedBox(height: AppSpacing.lg),
-            ElevatedButton(onPressed: _generateQr, child: const Text('QR Bilet Oluştur')),
+            ElevatedButton(onPressed: _generateQr, child: const Text('Create QR Pass')),
           ],
         ),
       ),

@@ -42,7 +42,7 @@ class _PermitViewState extends State<PermitView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('İş İzni Oluştur')),
+      appBar: AppBar(title: const Text('Create Work Permit')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.permit,
@@ -54,18 +54,18 @@ class _PermitViewState extends State<PermitView> {
               children: [
                 Expanded(
                   child: _BentoTile(
-                    title: 'Süre',
-                    subtitle: 'Planlanan',
-                    value: _date == null ? 'Seçiniz' : _date!.day.toString(),
-                    unit: 'gün',
+                    title: 'Duration',
+                    subtitle: 'Planned',
+                    value: _date == null ? 'Select' : _date!.day.toString(),
+                    unit: 'days',
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
                 const Expanded(
                   child: _BentoTile(
                     title: 'Risk',
-                    subtitle: 'Ön skor',
-                    value: 'Orta',
+                    subtitle: 'Pre-score',
+                    value: 'Medium',
                     unit: '',
                   ),
                 ),
@@ -105,7 +105,7 @@ class _PermitViewState extends State<PermitView> {
                   child: OutlinedButton.icon(
                     onPressed: _pickDate,
                     icon: const Icon(Icons.date_range),
-                    label: Text(_date == null ? 'Tarih Seç' : _date!.toIso8601String().split('T').first),
+                    label: Text(_date == null ? 'Select Date' : _date!.toIso8601String().split('T').first),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
@@ -113,15 +113,15 @@ class _PermitViewState extends State<PermitView> {
                   child: OutlinedButton.icon(
                     onPressed: _pickTime,
                     icon: const Icon(Icons.schedule),
-                    label: Text(_time == null ? 'Saat Seç' : _time!.format(context)),
+                    label: Text(_time == null ? 'Select Time' : _time!.format(context)),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.lg),
-            const TextField(decoration: InputDecoration(labelText: 'İş Tanımı')),
+            const TextField(decoration: InputDecoration(labelText: 'Work Description')),
             const SizedBox(height: AppSpacing.lg),
-            ElevatedButton(onPressed: () {}, child: const Text('İzin Oluştur')),
+            ElevatedButton(onPressed: () {}, child: const Text('Create Permit')),
           ],
         ),
       ),

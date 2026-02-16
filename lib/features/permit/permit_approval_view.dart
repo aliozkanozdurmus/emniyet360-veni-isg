@@ -15,9 +15,9 @@ class PermitApprovalView extends StatefulWidget {
 
 class _PermitApprovalViewState extends State<PermitApprovalView> {
   final List<String> _permits = [
-    'İzin Talebi #1023',
-    'İzin Talebi #1024',
-    'İzin Talebi #1025',
+    'Permit Request #1023',
+    'Permit Request #1024',
+    'Permit Request #1025',
   ];
   io.Socket? _socket;
 
@@ -39,14 +39,14 @@ class _PermitApprovalViewState extends State<PermitApprovalView> {
       io.OptionBuilder().setTransports(['websocket']).build(),
     );
     _socket?.on('permit:new', (data) {
-      setState(() => _permits.insert(0, 'Yeni İzin Talebi'));
+      setState(() => _permits.insert(0, 'New Permit Request'));
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('İzin Onayları')),
+      appBar: AppBar(title: const Text('Permit Approvals')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.permitApproval,
@@ -57,15 +57,15 @@ class _PermitApprovalViewState extends State<PermitApprovalView> {
             final permit = _permits[index];
             return Dismissible(
               key: ValueKey(permit),
-              background: _buildActionBackground('Onayla', Theme.of(context).colorScheme.primary),
-              secondaryBackground: _buildActionBackground('Reddet', Theme.of(context).colorScheme.error),
+              background: _buildActionBackground('Approve', Theme.of(context).colorScheme.primary),
+              secondaryBackground: _buildActionBackground('Reject', Theme.of(context).colorScheme.error),
               onDismissed: (direction) {
                 HapticFeedback.selectionClick();
                 setState(() => _permits.removeAt(index));
               },
               child: ListTile(
                 title: Text(permit),
-                subtitle: Text('Beklemede', style: TextStyle(color: context.textSecondary)),
+                subtitle: Text('Pending', style: TextStyle(color: context.textSecondary)),
                 trailing: Icon(Icons.chevron_right, color: context.textSecondary),
               ),
             );
@@ -77,7 +77,7 @@ class _PermitApprovalViewState extends State<PermitApprovalView> {
 
   Widget _buildActionBackground(String label, Color color) {
     return Container(
-      alignment: label == 'Onayla' ? Alignment.centerLeft : Alignment.centerRight,
+      alignment: label == 'Approve' ? Alignment.centerLeft : Alignment.centerRight,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       color: color.withAlpha(51),
       child: Text(label, style: TextStyle(color: color, fontWeight: FontWeight.w600)),

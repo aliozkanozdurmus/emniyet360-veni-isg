@@ -12,12 +12,12 @@ class AssetDetailView extends StatelessWidget {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Ekipman Detayı'),
+          title: const Text('Equipment Details'),
           bottom: const TabBar(
             tabs: [
-              Tab(text: 'Bilgiler'),
-              Tab(text: 'Bakım Geçmişi'),
-              Tab(text: 'Dokümanlar'),
+              Tab(text: 'Info'),
+              Tab(text: 'Maintenance History'),
+              Tab(text: 'Documents'),
             ],
           ),
         ),
@@ -47,8 +47,8 @@ class _InfoTab extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.md),
       children: const [
         ListTile(title: Text('Model'), subtitle: Text('EX-4500')),
-        ListTile(title: Text('Seri No'), subtitle: Text('SN-4500-22')),
-        ListTile(title: Text('Durum'), subtitle: Text('Aktif')),
+        ListTile(title: Text('Serial No'), subtitle: Text('SN-4500-22')),
+        ListTile(title: Text('Status'), subtitle: Text('Active')),
       ],
     );
   }
@@ -63,8 +63,8 @@ class _MaintenanceTab extends StatelessWidget {
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: const EdgeInsets.all(AppSpacing.md),
       children: const [
-        ListTile(title: Text('12.01.2026'), subtitle: Text('Periyodik bakım')),
-        ListTile(title: Text('10.12.2025'), subtitle: Text('Parça değişimi')),
+        ListTile(title: Text('12.01.2026'), subtitle: Text('Periodic maintenance')),
+        ListTile(title: Text('10.12.2025'), subtitle: Text('Part replacement')),
       ],
     );
   }
@@ -79,8 +79,8 @@ class _DocumentsTab extends StatelessWidget {
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: const EdgeInsets.all(AppSpacing.md),
       children: const [
-        ListTile(title: Text('Kullanım Kılavuzu'), trailing: Icon(Icons.download_outlined)),
-        ListTile(title: Text('Kalibrasyon Raporu'), trailing: Icon(Icons.download_outlined)),
+        ListTile(title: Text('User Manual'), trailing: Icon(Icons.download_outlined)),
+        ListTile(title: Text('Calibration Report'), trailing: Icon(Icons.download_outlined)),
       ],
     );
   }

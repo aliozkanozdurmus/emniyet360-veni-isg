@@ -28,7 +28,7 @@ class AppBottomNav extends StatelessWidget {
               child: _NavItem(
                 icon: Icons.dashboard_outlined,
                 activeIcon: Icons.dashboard,
-                label: 'Ana',
+                label: 'Home',
                 isActive: currentIndex == 0,
                 onTap: () => onTap(0),
               ),
@@ -37,7 +37,7 @@ class AppBottomNav extends StatelessWidget {
               child: _NavItem(
                 icon: Icons.construction_outlined,
                 activeIcon: Icons.construction,
-                label: 'Saha',
+                label: 'Field',
                 isActive: currentIndex == 1,
                 onTap: () => onTap(1),
               ),
@@ -47,7 +47,7 @@ class AppBottomNav extends StatelessWidget {
               child: _NavItem(
                 icon: Icons.school_outlined,
                 activeIcon: Icons.school,
-                label: 'Akademi',
+                label: 'Training',
                 isActive: currentIndex == 2,
                 onTap: () => onTap(2),
               ),
@@ -56,7 +56,7 @@ class AppBottomNav extends StatelessWidget {
               child: _NavItem(
                 icon: Icons.person_outline,
                 activeIcon: Icons.person,
-                label: 'Profil',
+                label: 'Profile',
                 isActive: currentIndex == 3,
                 onTap: () => onTap(3),
               ),

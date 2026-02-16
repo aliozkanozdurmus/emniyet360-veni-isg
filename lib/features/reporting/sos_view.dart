@@ -10,7 +10,7 @@ class SosView extends StatelessWidget {
   Widget build(BuildContext context) {
     final error = Theme.of(context).colorScheme.error;
     return Scaffold(
-      appBar: AppBar(title: const Text('Acil SOS')),
+      appBar: AppBar(title: const Text('Emergency SOS')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.sos,

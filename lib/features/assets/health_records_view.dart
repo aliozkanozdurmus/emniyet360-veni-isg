@@ -11,7 +11,7 @@ class HealthRecordsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Sağlık Gözetimi')),
+      appBar: AppBar(title: const Text('Health Monitoring')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.healthRecords,
@@ -19,9 +19,9 @@ class HealthRecordsView extends StatelessWidget {
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           padding: const EdgeInsets.all(AppSpacing.md),
           children: const [
-            _TimelineItem(title: 'Periyodik Muayene', date: '10.01.2026'),
-            _TimelineItem(title: 'Akciğer Grafisi', date: '12.11.2025'),
-            _TimelineItem(title: 'Aşı Takvimi', date: '05.09.2025'),
+            _TimelineItem(title: 'Periodic Checkup', date: '10.01.2026'),
+            _TimelineItem(title: 'Chest X-ray', date: '12.11.2025'),
+            _TimelineItem(title: 'Vaccination Schedule', date: '05.09.2025'),
           ],
         ),
       ),

@@ -53,7 +53,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
                   Row(
                     children: [
                       Text(
-                        'Merhaba, Ahmet',
+                        'Hello, Alex',
                         style: TextStyle(
                           color: context.textPrimary,
                           fontWeight: FontWeight.w600,

@@ -14,10 +14,10 @@ class ToolboxView extends StatefulWidget {
 
 class _ToolboxViewState extends State<ToolboxView> {
   final Map<String, bool> _participants = {
-    'Ayşe Demir': false,
-    'Mehmet Kaya': false,
-    'Zeynep Arslan': false,
-    'Ali Yılmaz': false,
+    'Emma Stone': false,
+    'Liam Carter': false,
+    'Olivia Brooks': false,
+    'Noah Reed': false,
   };
   bool _nfcAvailable = false;
 
@@ -35,7 +35,7 @@ class _ToolboxViewState extends State<ToolboxView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Toolbox Konuşması')),
+      appBar: AppBar(title: const Text('Toolbox Talk')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.toolbox,
@@ -49,7 +49,7 @@ class _ToolboxViewState extends State<ToolboxView> {
                   HapticFeedback.selectionClick();
                 },
                 icon: const Icon(Icons.nfc),
-                label: const Text('NFC ile Katılım Al'),
+                label: const Text('Check in with NFC'),
               ),
             const SizedBox(height: AppSpacing.md),
             ..._participants.entries.map(

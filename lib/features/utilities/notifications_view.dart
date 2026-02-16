@@ -9,7 +9,7 @@ class NotificationsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Bildirimler')),
+      appBar: AppBar(title: const Text('Notifications')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.notifications,
@@ -17,8 +17,8 @@ class NotificationsView extends StatelessWidget {
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           padding: const EdgeInsets.all(AppSpacing.md),
           children: const [
-            ListTile(title: Text('Yeni denetim görevi atandı.')),
-            ListTile(title: Text('İzin talebi onay bekliyor.')),
+            ListTile(title: Text('New inspection task assigned.')),
+            ListTile(title: Text('Permit request awaiting approval.')),
           ],
         ),
       ),

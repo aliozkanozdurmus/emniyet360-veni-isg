@@ -21,14 +21,18 @@ class _RootCauseViewState extends State<RootCauseView> {
     setState(() {
       _aiSuggestions
         ..clear()
-        ..addAll(['Periyodik bakım eksikliği tespit edildi', 'Çalışan İSG eğitimi güncellemesi gerekiyor', 'Standart Operasyon Prosedürü (SOP) ihlali']);
+        ..addAll([
+          'Periodic maintenance gap detected',
+          'Employee OHS training needs an update',
+          'Standard Operating Procedure (SOP) violation',
+        ]);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Kök Neden Analizi')),
+      appBar: AppBar(title: const Text('Root Cause Analysis')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.rootCause,
@@ -39,7 +43,7 @@ class _RootCauseViewState extends State<RootCauseView> {
             ElevatedButton.icon(
               onPressed: _loadSuggestions,
               icon: const Icon(Icons.auto_awesome),
-              label: const Text('Yapay Zeka Destekli Analiz'),
+              label: const Text('AI-Assisted Analysis'),
             ),
             const SizedBox(height: AppSpacing.md),
             Wrap(
@@ -56,24 +60,24 @@ class _RootCauseViewState extends State<RootCauseView> {
             ),
             const SizedBox(height: AppSpacing.lg),
             const ExpansionTile(
-              title: Text('İnsan Faktörü'),
+              title: Text('Human Factors'),
               children: [
-                ListTile(title: Text('Yetkinlik/Deneyim eksikliği')),
-                ListTile(title: Text('Yorgunluk/Uykusuzluk')),
+                ListTile(title: Text('Lack of competency / experience')),
+                ListTile(title: Text('Fatigue / sleep deprivation')),
               ],
             ),
             const ExpansionTile(
-              title: Text('Ekipman Kaynaklı'),
+              title: Text('Equipment Related'),
               children: [
-                ListTile(title: Text('Periyodik kontrol eksikliği')),
-                ListTile(title: Text('Hatalı kullanım/Manipülasyon')),
+                ListTile(title: Text('Missing periodic inspections')),
+                ListTile(title: Text('Incorrect use / tampering')),
               ],
             ),
             const ExpansionTile(
-              title: Text('Çevresel Koşullar'),
+              title: Text('Environmental Conditions'),
               children: [
-                ListTile(title: Text('Düzensiz/Kaygan saha zemini')),
-                ListTile(title: Text('Yetersiz/Uygunsuz aydınlatma')),
+                ListTile(title: Text('Uneven / slippery ground surface')),
+                ListTile(title: Text('Insufficient / improper lighting')),
               ],
             ),
           ],

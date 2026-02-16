@@ -48,7 +48,7 @@ class _AccidentReportViewState extends State<AccidentReportView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('İş Kazası / Olay Bildirimi')),
+      appBar: AppBar(title: const Text('Accident / Incident Report')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.accident,
@@ -67,29 +67,33 @@ class _AccidentReportViewState extends State<AccidentReportView> {
           },
           steps: [
             Step(
-              title: const Text('Mahal'),
-              content: TextField(decoration: const InputDecoration(labelText: 'Olayın Gerçekleştiği Bölüm/Mahal')),
+              title: const Text('Location'),
+              content: TextField(
+                decoration: const InputDecoration(labelText: 'Area where the incident occurred'),
+              ),
               isActive: _currentStep >= 0,
             ),
             Step(
-              title: const Text('Mağdur/Tanık'),
-              content: TextField(decoration: const InputDecoration(labelText: 'Etkilenen veya Tanıklık Eden Kişi')),
+              title: const Text('Injured / Witness'),
+              content: TextField(
+                decoration: const InputDecoration(labelText: 'Person affected or witness'),
+              ),
               isActive: _currentStep >= 1,
             ),
             Step(
-              title: const Text('Olay Niteliği'),
+              title: const Text('Incident Details'),
               content: Column(
                 children: [
-                   TextField(
+                  TextField(
                     controller: _incidentController,
                     maxLines: 4,
-                    decoration: const InputDecoration(labelText: 'Olayın Oluş Şekli ve Kök Neden Bulguları'),
+                    decoration: const InputDecoration(labelText: 'Incident description and root cause findings'),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   OutlinedButton.icon(
                     onPressed: _toggleListening,
                     icon: Icon(_listening ? Icons.stop : Icons.mic_none),
-                    label: Text(_listening ? 'Sesli Girişi Durdur' : 'Sesli Bildirim (Speech-to-Text)'),
+                    label: Text(_listening ? 'Stop Voice Input' : 'Voice Report (Speech-to-Text)'),
                   ),
                 ],
               ),

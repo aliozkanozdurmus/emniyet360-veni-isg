@@ -17,7 +17,7 @@ class SettingsView extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Ayarlar'),
+        title: const Text('Settings'),
       ),
       body: RefreshWrapper(
         onRefresh: () async {},
@@ -25,47 +25,47 @@ class SettingsView extends ConsumerWidget {
         child: ListView(
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           children: [
-            _SectionHeader('Hesap Ayarları'),
+            _SectionHeader('Account Settings'),
             SwitchListTile(
-              title: const Text('Biyometrik Giriş'),
+              title: const Text('Biometric Sign-In'),
               value: true,
               onChanged: (_) {},
             ),
             const Divider(height: 1),
-            _SectionHeader('Uygulama Ayarları'),
+            _SectionHeader('App Settings'),
             ListTile(
-              title: const Text('Tema'),
+              title: const Text('Theme'),
               subtitle: Text(themeMode.name),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _showThemeSheet(context, ref, themeMode),
             ),
             ListTile(
-              title: const Text('Dil'),
+              title: const Text('Language'),
               subtitle: Text(locale?.languageCode ?? 'tr'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _showLanguageSheet(context, ref, locale),
             ),
             SwitchListTile(
-              title: const Text('Bildirim İzinleri'),
+              title: const Text('Notification Permissions'),
               value: true,
               onChanged: (_) {},
             ),
             const Divider(height: 1),
-            _SectionHeader('Veri Yönetimi'),
+            _SectionHeader('Data Management'),
             ListTile(
-              title: const Text('Verileri Senkronize Et'),
+              title: const Text('Sync Data'),
               trailing: const Icon(Icons.sync),
               onTap: () => HapticFeedback.selectionClick(),
             ),
             ListTile(
-              title: const Text('Önbelleği Temizle'),
+              title: const Text('Clear Cache'),
               trailing: const Icon(Icons.delete_outline),
               onTap: () => _confirmClearCache(context),
             ),
             const Divider(height: 1),
-            _SectionHeader('Hakkında'),
+            _SectionHeader('About'),
             const ListTile(
-              title: Text('Uygulama Sürümü'),
+              title: Text('App Version'),
               subtitle: Text('v1.0.0'),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -79,11 +79,11 @@ class SettingsView extends ConsumerWidget {
                   HapticFeedback.selectionClick();
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Demo verileri sıfırlandı.'),
+                      content: Text('Demo data reset.'),
                     ),
                   );
                 },
-                child: const Text('Demo Verilerini Sıfırla'),
+                child: const Text('Reset Demo Data'),
               ),
             ),
             const SizedBox(height: AppSpacing.xxxl),
@@ -101,17 +101,17 @@ class SettingsView extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             _OptionTile(
-              title: 'Sistem',
+              title: 'System',
               selected: current == ThemeMode.system,
               onTap: () => ref.read(themeModeProvider.notifier).setThemeMode(ThemeMode.system),
             ),
             _OptionTile(
-              title: 'Aydınlık',
+              title: 'Light',
               selected: current == ThemeMode.light,
               onTap: () => ref.read(themeModeProvider.notifier).setThemeMode(ThemeMode.light),
             ),
             _OptionTile(
-              title: 'Karanlık',
+              title: 'Dark',
               selected: current == ThemeMode.dark,
               onTap: () => ref.read(themeModeProvider.notifier).setThemeMode(ThemeMode.dark),
             ),
@@ -129,7 +129,7 @@ class SettingsView extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             _OptionTile(
-              title: 'Türkçe',
+              title: 'Turkish',
               selected: current?.languageCode == 'tr' || current == null,
               onTap: () => ref.read(localeProvider.notifier).setLocale(const Locale('tr')),
             ),
@@ -149,11 +149,11 @@ class SettingsView extends ConsumerWidget {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Önbelleği Temizle'),
-          content: const Text('Yerel veri ve resimler temizlenecek.'),
+          title: const Text('Clear Cache'),
+          content: const Text('Local data and images will be cleared.'),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Vazgeç')),
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Temizle')),
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Clear')),
           ],
         );
       },

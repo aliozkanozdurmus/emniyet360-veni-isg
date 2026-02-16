@@ -40,7 +40,7 @@ class _NoiseMeterViewState extends State<NoiseMeterView> with SingleTickerProvid
     final accent = isHigh ? scheme.error : AppColors.primary;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Gürültü Seviyesi Ölçümü')),
+      appBar: AppBar(title: const Text('Noise Level Measurement')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.noiseMeter,
@@ -57,7 +57,7 @@ class _NoiseMeterViewState extends State<NoiseMeterView> with SingleTickerProvid
               ),
               child: Column(
                 children: [
-                  Text('Anlık Ortam Gürültüsü', style: TextStyle(color: context.textSecondary)),
+                  Text('Live Ambient Noise', style: TextStyle(color: context.textSecondary)),
                   const SizedBox(height: AppSpacing.md),
                   _RadialGauge(value: _db, color: accent),
                   const SizedBox(height: AppSpacing.md),
@@ -67,7 +67,7 @@ class _NoiseMeterViewState extends State<NoiseMeterView> with SingleTickerProvid
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                     isHigh ? 'Kritik Seviye' : 'Güvenli Seviye',
+                     isHigh ? 'Critical Level' : 'Safe Level',
                      style: TextStyle(color: context.textSecondary),
                    ),
                   const SizedBox(height: AppSpacing.lg),
@@ -99,8 +99,8 @@ class _NoiseMeterViewState extends State<NoiseMeterView> with SingleTickerProvid
                   Expanded(
                     child: Text(
                       isHigh
-                          ? '85 dB üzerine çıkıldı. Kulak koruyucu donanım kullanılması zorunludur.'
-                          : 'Gürültü düzeyi güvenli çalışma aralığındadır.',
+                          ? 'Above 85 dB. Hearing protection is required.'
+                          : 'Noise level is within the safe range.',
                       style: TextStyle(color: context.textPrimary),
                     ),
                   ),

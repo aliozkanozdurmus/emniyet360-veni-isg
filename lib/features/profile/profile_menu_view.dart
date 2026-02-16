@@ -59,9 +59,9 @@ class _ProfileHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Ahmet Kara', style: TextStyle(fontWeight: FontWeight.w700, color: context.textPrimary)),
+                Text('Alex Carter', style: TextStyle(fontWeight: FontWeight.w700, color: context.textPrimary)),
                 const SizedBox(height: AppSpacing.xs),
-                Text('Ä°SG UzmanÄ± â€¢ A Blok Åžantiyesi', style: TextStyle(color: context.textSecondary)),
+                Text('OHS Specialist - Block A Site', style: TextStyle(color: context.textSecondary)),
               ],
             ),
           ),
@@ -84,7 +84,7 @@ class _ComplianceBento extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Uyum Ã–zeti', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+        Text('Compliance Summary', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
         const SizedBox(height: AppSpacing.sm),
         SizedBox(
           height: 190,
@@ -92,8 +92,8 @@ class _ComplianceBento extends StatelessWidget {
             children: [
               Expanded(
                 child: _BentoCard(
-                  title: 'KPI Skoru',
-                  subtitle: 'AylÄ±k trend',
+                  title: 'KPI Score',
+                  subtitle: 'Monthly trend',
                   child: const _MiniTrendChart(),
                 ),
               ),
@@ -101,9 +101,9 @@ class _ComplianceBento extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    _StatTile(label: 'Tamamlanan', value: '24'),
+                    _StatTile(label: 'Completed', value: '24'),
                     const SizedBox(height: AppSpacing.md),
-                    _StatTile(label: 'AÃ§Ä±k Evrak', value: '6'),
+                    _StatTile(label: 'Open Docs', value: '6'),
                   ],
                 ),
               ),
@@ -112,8 +112,8 @@ class _ComplianceBento extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         _BentoWideCard(
-          title: 'Åžirket PortfÃ¶yÃ¼',
-          subtitle: '3 firma aktif',
+          title: 'Company Portfolio',
+          subtitle: '3 companies active',
           icon: Icons.apartment_outlined,
           onTap: () => context.push('/company-hub'),
         ),
@@ -128,35 +128,35 @@ class _QuickLinks extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Hesap & HÄ±zlÄ± EriÅŸim', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+        Text('Account & Quick Access', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
         const SizedBox(height: AppSpacing.sm),
         _ActionTile(
-          title: 'Evraklar',
-          subtitle: 'TÃ¼m dokÃ¼manlarÄ± yÃ¶net',
+          title: 'Documents',
+          subtitle: 'Manage all documents',
           icon: Icons.folder_open,
           onTap: () => context.push('/documents-hub'),
         ),
         _ActionTile(
-          title: 'Uyum Takvimi',
-          subtitle: 'SÃ¼re takibi ve hatÄ±rlatmalar',
+          title: 'Compliance Calendar',
+          subtitle: 'Deadlines and reminders',
           icon: Icons.event_available_outlined,
           onTap: () => context.push('/compliance-calendar'),
         ),
         _ActionTile(
-          title: 'Ayarlar',
-          subtitle: 'Tema, dil, bildirim',
+          title: 'Settings',
+          subtitle: 'Theme, language, notifications',
           icon: Icons.tune,
           onTap: () => context.push('/settings'),
         ),
         _ActionTile(
-          title: 'Bildirimler',
-          subtitle: 'Son aktiviteler',
+          title: 'Notifications',
+          subtitle: 'Recent activity',
           icon: Icons.notifications_none,
           onTap: () => context.push('/notifications'),
         ),
         _ActionTile(
-          title: 'AI Asistan',
-          subtitle: 'ProsedÃ¼r sorularÄ±',
+          title: 'AI Assistant',
+          subtitle: 'Procedure questions',
           icon: Icons.smart_toy_outlined,
           onTap: () => context.push('/ai/chat'),
         ),
@@ -171,7 +171,7 @@ class _PersonalInsights extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('KiÅŸisel Performans', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+        Text('Personal Performance', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
         const SizedBox(height: AppSpacing.sm),
         SizedBox(
           height: 190,
@@ -179,8 +179,8 @@ class _PersonalInsights extends StatelessWidget {
             children: [
               Expanded(
                 child: _BentoCard(
-                  title: 'Denetim Ritmi',
-                  subtitle: 'Son 6 hafta',
+                  title: 'Inspection Rhythm',
+                  subtitle: 'Last 6 weeks',
                   child: const _MiniTrendChart(),
                 ),
               ),
@@ -188,9 +188,9 @@ class _PersonalInsights extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    _StatTile(label: 'Aktif Denetim', value: '7'),
+                    _StatTile(label: 'Active Inspections', value: '7'),
                     const SizedBox(height: AppSpacing.md),
-                    _StatTile(label: 'Ramak Kala', value: '4'),
+                    _StatTile(label: 'Near Miss', value: '4'),
                   ],
                 ),
               ),
@@ -202,8 +202,8 @@ class _PersonalInsights extends StatelessWidget {
           children: const [
             Expanded(
               child: _ProgressTile(
-                title: 'EÄŸitim Tamamlama',
-                subtitle: 'Bu ay',
+                title: 'Training Completion',
+                subtitle: 'This month',
                 valueLabel: '%82',
                 progress: 0.82,
                 icon: Icons.school_outlined,
@@ -212,8 +212,8 @@ class _PersonalInsights extends StatelessWidget {
             SizedBox(width: AppSpacing.md),
             Expanded(
               child: _ProgressTile(
-                title: 'Aksiyon KapanÄ±ÅŸ',
-                subtitle: '30 gÃ¼n',
+                title: 'Action Closure',
+                subtitle: '30 days',
                 valueLabel: '%68',
                 progress: 0.68,
                 icon: Icons.check_circle_outline,
@@ -230,15 +230,15 @@ class _BadgesRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final badges = const [
-      _BadgeItem(label: 'EÄŸitim Lideri', icon: Icons.verified_outlined),
-      _BadgeItem(label: 'Saha Denetimi', icon: Icons.engineering_outlined),
-      _BadgeItem(label: 'Aksiyon HÄ±zÄ±', icon: Icons.flash_on_outlined),
+      _BadgeItem(label: 'Training Leader', icon: Icons.verified_outlined),
+      _BadgeItem(label: 'Field Inspection', icon: Icons.engineering_outlined),
+      _BadgeItem(label: 'Action Speed', icon: Icons.flash_on_outlined),
     ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Rozetler', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+        Text('Badges', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
         const SizedBox(height: AppSpacing.sm),
         SizedBox(
           height: 80,
@@ -405,6 +405,8 @@ class _BadgeItem extends StatelessWidget {
           Expanded(
             child: Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(color: context.textPrimary, fontWeight: FontWeight.w600, fontSize: 13),
             ),
           ),

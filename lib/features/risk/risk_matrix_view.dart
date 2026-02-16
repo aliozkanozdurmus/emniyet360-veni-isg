@@ -20,7 +20,7 @@ class _RiskMatrixViewState extends State<RiskMatrixView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Risk Matrisi')),
+      appBar: AppBar(title: const Text('Risk Matrix')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.riskMatrix,
@@ -31,7 +31,7 @@ class _RiskMatrixViewState extends State<RiskMatrixView> {
             _RiskBentoRow(score: _score),
             _ScoreCard(score: _score),
             const SizedBox(height: AppSpacing.lg),
-            Text('Şiddet (S): $_severity', style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text('Severity (S): $_severity', style: const TextStyle(fontWeight: FontWeight.w600)),
             Slider(
               value: _severity.toDouble(),
               min: 1,
@@ -40,7 +40,7 @@ class _RiskMatrixViewState extends State<RiskMatrixView> {
               label: '$_severity',
               onChanged: (value) => setState(() => _severity = value.round()),
             ),
-            Text('Olasılık (O): $_likelihood', style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text('Likelihood (L): $_likelihood', style: const TextStyle(fontWeight: FontWeight.w600)),
             Slider(
               value: _likelihood.toDouble(),
               min: 1,
@@ -82,7 +82,7 @@ class _ScoreCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Text('Risk Puanı (RxS)', style: TextStyle(fontWeight: FontWeight.w600)),
+          const Text('Risk Score (R x S)', style: TextStyle(fontWeight: FontWeight.w600)),
           const Spacer(),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
@@ -118,8 +118,8 @@ class _RiskBentoRow extends StatelessWidget {
       children: [
         Expanded(
           child: _BentoTile(
-            title: 'Skor',
-            subtitle: 'Anlık risk',
+            title: 'Score',
+            subtitle: 'Current risk',
             value: score.toString(),
             color: color,
           ),
@@ -127,8 +127,8 @@ class _RiskBentoRow extends StatelessWidget {
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: _BentoTile(
-            title: 'Kategori',
-            subtitle: 'Matris',
+            title: 'Category',
+            subtitle: 'Matrix',
             value: '5x5',
             color: scheme.primary,
           ),

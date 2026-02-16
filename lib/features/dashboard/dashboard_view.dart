@@ -1,551 +1,900 @@
-﻿import 'package:fl_chart/fl_chart.dart';
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/widgets/refresh_wrapper.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_page_gradients.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_theme_tokens.dart';
 
-class DashboardView extends StatelessWidget {
+final _selectedFilterProvider = StateProvider<int>((ref) => 1);
+final _cctvToggleProvider = StateProvider<bool>((ref) => true);
+final _wifiToggleProvider = StateProvider<bool>((ref) => true);
+final _lightsToggleProvider = StateProvider<bool>((ref) => false);
+final _lockToggleProvider = StateProvider<bool>((ref) => true);
+
+class DashboardView extends ConsumerWidget {
   const DashboardView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return RefreshWrapper(
-      onRefresh: () async {},
-      accentColor: AppPageGradients.dashboard,
-      child: CustomScrollView(
-        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            expandedHeight: 150,
-            backgroundColor: context.surface,
-            surfaceTintColor: Colors.transparent,
-            flexibleSpace: FlexibleSpaceBar(
-              background: Padding(
-                padding: const EdgeInsets.only(
-                  left: AppSpacing.md,
-                  right: AppSpacing.md,
-                  top: AppSpacing.md,
+  Widget build(BuildContext context, WidgetRef ref) {
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: RefreshWrapper(
+        onRefresh: () async {},
+        accentColor: AppPageGradients.dashboard,
+        child: CustomScrollView(
+          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              sliver: SliverToBoxAdapter(
+                child: SafeArea(
+                  bottom: false,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      SizedBox(height: AppSpacing.md),
+                      _GreetingHeader(),
+                      SizedBox(height: AppSpacing.lg),
+                      _HomeSummaryCard(),
+                    ],
+                  ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        InkWell(
-                          borderRadius: BorderRadius.circular(999),
-                          onTap: () {
-                            HapticFeedback.selectionClick();
-                            context.go('/app/profile');
-                          },
-                          child: CircleAvatar(
-                            radius: 18,
-                            backgroundColor: context.surfaceVariant,
-                            child: Icon(Icons.person, color: context.textPrimary),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Merhaba, Ahmet',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                  color: context.textPrimary,
-                                ),
-                              ),
-                              DropdownButtonHideUnderline(
-                                child: DropdownButton<String>(
-                                  isDense: true,
-                                  value: 'A Blok Şantiyesi',
-                                  dropdownColor: context.surfaceVariant,
-                                  iconEnabledColor: context.textSecondary,
-                                  style: TextStyle(
-                                    color: context.textSecondary,
-                                    fontSize: 12,
-                                  ),
-                                  items: const [
-                                    DropdownMenuItem(
-                                      value: 'A Blok Şantiyesi',
-                                      child: Text('A Blok Şantiyesi'),
-                                    ),
-                                    DropdownMenuItem(
-                                      value: 'B Blok Şantiyesi',
-                                      child: Text('B Blok Şantiyesi'),
-                                    ),
-                                    DropdownMenuItem(
-                                      value: 'Merkez Ofis',
-                                      child: Text('Merkez Ofis'),
-                                    ),
-                                  ],
-                                  onChanged: (_) {},
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            HapticFeedback.selectionClick();
-                            context.push('/ai/chat');
-                          },
-                          icon: Icon(Icons.smart_toy_outlined, color: context.textPrimary),
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            HapticFeedback.selectionClick();
-                            context.push('/notifications');
-                          },
-                          icon: Icon(Icons.notifications_none, color: context.textPrimary),
-                        ),
-                      ],
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.lg)),
+            const SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              sliver: SliverToBoxAdapter(child: _FilterChipsRow()),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.lg)),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              sliver: SliverGrid(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: AppSpacing.md,
+                  mainAxisSpacing: AppSpacing.md,
+                  childAspectRatio: 0.78,
+                ),
+                delegate: SliverChildListDelegate(
+                  [
+                    const _RoomCard(
+                      name: 'Living Room',
+                      devices: '5 Devices Active',
+                      power: '14 kWh',
+                      imageUrl:
+                          'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80',
+                      heroTag: 'room-living',
                     ),
-                    const SizedBox(height: AppSpacing.sm),
+                    const _RoomCard(
+                      name: 'Kid\'s Room',
+                      devices: '3 Devices Active',
+                      power: '9 kWh',
+                      imageUrl:
+                          'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80',
+                      heroTag: 'room-kids',
+                    ),
                   ],
                 ),
               ),
             ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                const SizedBox(height: AppSpacing.md),
-                _WeatherAndFitCard(),
-                const SizedBox(height: AppSpacing.lg),
-                _Scorecards(),
-                const SizedBox(height: AppSpacing.lg),
-                _ComplianceBento(),
-                const SizedBox(height: AppSpacing.lg),
-                _AnalyticsSection(),
-                const SizedBox(height: AppSpacing.lg),
-                _AiInsightCard(),
-                const SizedBox(height: AppSpacing.lg),
-                _UpcomingTasks(),
-                const SizedBox(height: AppSpacing.xxxl),
-              ]),
+            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.lg)),
+            const SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              sliver: SliverToBoxAdapter(child: _QuickActionsHeader()),
             ),
-          ),
-        ],
+            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.md)),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              sliver: SliverGrid(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: AppSpacing.md,
+                  mainAxisSpacing: AppSpacing.md,
+                  childAspectRatio: 1.42,
+                ),
+                delegate: SliverChildListDelegate(
+                  [
+                    _QuickActionCard(
+                      icon: Icons.videocam_outlined,
+                      title: 'CCTV Cameras',
+                      subtitle: '4 Devices On',
+                      provider: _cctvToggleProvider,
+                    ),
+                    _QuickActionCard(
+                      icon: Icons.wifi,
+                      title: 'Wi-Fi Network',
+                      subtitle: '2 Routers On',
+                      provider: _wifiToggleProvider,
+                    ),
+                    _QuickActionCard(
+                      icon: Icons.lightbulb_outline,
+                      title: 'Smart Lights',
+                      subtitle: '7 Lights Active',
+                      provider: _lightsToggleProvider,
+                    ),
+                    _QuickActionCard(
+                      icon: Icons.lock_outline,
+                      title: 'Door Locks',
+                      subtitle: 'All Secured',
+                      provider: _lockToggleProvider,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxxl)),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _WeatherAndFitCard extends StatelessWidget {
+class _GreetingHeader extends StatelessWidget {
+  const _GreetingHeader();
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: context.surfaceVariant,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: context.outline),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.cloud_outlined, color: context.textPrimary, size: 32),
-          const SizedBox(width: AppSpacing.sm),
-          Column(
+    return Row(
+      children: [
+        const _AvatarCircle(
+          imageUrl:
+              'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80',
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('24°C', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
-              Text('Parçalı bulutlu', style: TextStyle(color: context.textSecondary, fontSize: 12)),
+              Text(
+                'Hey, Lina',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                  color: context.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                'Veniai Smart Habitat',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: context.textSecondary,
+                ),
+              ),
             ],
           ),
-          const Spacer(),
-          ElevatedButton(
-            onPressed: () => context.push('/fit-to-work'),
-            child: const Text('Testi Başlat'),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Scorecards extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 140,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        children: const [
-          _Scorecard(title: 'Kazasız İş Günü', value: '128'),
-          _Scorecard(title: 'Bekleyen Görevler', value: '7'),
-          _Scorecard(title: 'DÖF (Düzeltici Önleyici Faaliyet)', value: '3'),
-        ],
-      ),
-    );
-  }
-}
-
-class _Scorecard extends StatelessWidget {
-  const _Scorecard({required this.title, required this.value});
-
-  final String title;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 160,
-      margin: const EdgeInsets.only(right: AppSpacing.md),
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: context.surfaceVariant,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: context.outline),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: TextStyle(color: context.textSecondary, fontSize: 12)),
-          const Spacer(),
-          Text(value, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
-          const SizedBox(height: AppSpacing.xs),
-          Text('Son 24 saat', style: TextStyle(color: context.textTertiary, fontSize: 11)),
-        ],
-      ),
-    );
-  }
-}
-
-class _ComplianceBento extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Uyum Merkezi', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
-        const SizedBox(height: AppSpacing.sm),
-        Row(
-          children: [
-            Expanded(
-              child: _BentoTile(
-                height: 160,
-                title: 'Dokümantasyon Yönetimi',
-                subtitle: 'Süreç Takibi',
-                icon: Icons.folder_open,
-                onTap: () => context.push('/documents-hub'),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Column(
-                children: [
-                  _BentoTile(
-                    height: 76,
-                    title: 'Yeni Firma Kaydı',
-                    subtitle: 'Paydaş Yönetimi',
-                    icon: Icons.apartment_outlined,
-                    onTap: () => context.push('/company-hub'),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  _BentoTile(
-                    height: 76,
-                    title: 'İSG Takvimi',
-                    subtitle: 'Periyodik Kontroller',
-                    icon: Icons.calendar_today_outlined,
-                    onTap: () => context.push('/compliance-calendar'),
-                  ),
-                ],
-              ),
-            ),
-          ],
+        ),
+        _GlassIconButton(
+          icon: Icons.search,
+          onTap: () {
+            HapticFeedback.selectionClick();
+          },
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        _GlassIconButton(
+          icon: Icons.add,
+          onTap: () {
+            HapticFeedback.selectionClick();
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Add new device')),
+            );
+          },
         ),
       ],
     );
   }
 }
 
-class _BentoTile extends StatelessWidget {
-  const _BentoTile({
-    required this.height,
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    required this.onTap,
+class _HomeSummaryCard extends StatelessWidget {
+  const _HomeSummaryCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return _GlassCard(
+      radius: 26,
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      gradient: _GlassGradient.primary,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Lina\'s Home',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: context.textPrimary,
+                  ),
+                ),
+              ),
+              const _LocationPill(),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Row(
+            children: [
+              const _AvatarStack(),
+              const SizedBox(width: AppSpacing.sm),
+              Text(
+                '3 Users',
+                style: TextStyle(color: context.textSecondary, fontSize: 12),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              _MetricChip(
+                icon: Icons.thermostat,
+                label: 'Temp',
+                value: '23\u00B0C',
+              ),
+              _MetricChip(
+                icon: Icons.water_drop_outlined,
+                label: 'Humidity',
+                value: '54%',
+              ),
+              _MetricChip(
+                icon: Icons.air_outlined,
+                label: 'Air',
+                value: 'AQI 42',
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LocationPill extends StatelessWidget {
+  const _LocationPill();
+
+  @override
+  Widget build(BuildContext context) {
+    return _GlassPill(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: Row(
+        children: [
+          Icon(Icons.location_on_outlined, size: 14, color: context.textSecondary),
+          const SizedBox(width: 4),
+          Text(
+            'San Francisco, USA',
+            style: TextStyle(fontSize: 11, color: context.textSecondary),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AvatarStack extends StatelessWidget {
+  const _AvatarStack();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 84,
+      height: 28,
+      child: Stack(
+        children: const [
+          Positioned(
+            left: 0,
+            child: _AvatarCircle(
+              imageUrl:
+                  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+              size: 28,
+            ),
+          ),
+          Positioned(
+            left: 18,
+            child: _AvatarCircle(
+              imageUrl:
+                  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+              size: 28,
+            ),
+          ),
+          Positioned(
+            left: 36,
+            child: _AvatarCircle(
+              imageUrl:
+                  'https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=200&q=80',
+              size: 28,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FilterChipsRow extends ConsumerWidget {
+  const _FilterChipsRow();
+
+  static const _filters = [
+    'Add +',
+    'All',
+    'Kid\'s Room',
+    'Living Room',
+    'Kitchen',
+    'Studio',
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(_selectedFilterProvider);
+
+    return SizedBox(
+      height: 44,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        itemBuilder: (context, index) {
+          final isPrimary = index == 0;
+          final isSelected = index == selected;
+          final label = _filters[index];
+
+          return _ScaleTap(
+            onTap: () {
+              HapticFeedback.selectionClick();
+              if (isPrimary) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Add room')),
+                );
+                return;
+              }
+              ref.read(_selectedFilterProvider.notifier).state = index;
+            },
+            child: _GlassPill(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              gradient: isPrimary
+                  ? _GlassGradient.accent
+                  : (isSelected ? _GlassGradient.primary : _GlassGradient.secondary),
+              borderColor: isPrimary
+                  ? AppColors.primary.withValues(alpha: 0.6)
+                  : Colors.white.withValues(alpha: 0.08),
+              child: Row(
+                children: [
+                  if (isPrimary) ...[
+                    const Icon(Icons.add, size: 16, color: Colors.black),
+                    const SizedBox(width: 6),
+                  ],
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: isPrimary ? Colors.black : context.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+          separatorBuilder: (_, index) => const SizedBox(width: AppSpacing.sm),
+        itemCount: _filters.length,
+      ),
+    );
+  }
+}
+
+class _RoomCard extends StatelessWidget {
+  const _RoomCard({
+    required this.name,
+    required this.devices,
+    required this.power,
+    required this.imageUrl,
+    required this.heroTag,
   });
 
-  final double height;
+  final String name;
+  final String devices;
+  final String power;
+  final String imageUrl;
+  final String heroTag;
+
+  @override
+  Widget build(BuildContext context) {
+    return _ScaleTap(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Open $name details')),
+        );
+      },
+      child: Hero(
+        tag: heroTag,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Image.network(
+                  imageUrl,
+                  fit: BoxFit.cover,
+                  color: Colors.black.withValues(alpha: 0.2),
+                  colorBlendMode: BlendMode.darken,
+                ),
+              ),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.6),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 12,
+                left: 12,
+                child: _GlassPill(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  gradient: _GlassGradient.secondary,
+                  child: Text(
+                    power,
+                    style: TextStyle(fontSize: 11, color: context.textPrimary),
+                  ),
+                ),
+              ),
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Spacer(),
+                      Text(
+                        name,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: context.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        devices,
+                        style: TextStyle(fontSize: 12, color: context.textSecondary),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Align(
+                        alignment: Alignment.bottomRight,
+                        child: _GlassCircleButton(
+                          icon: Icons.arrow_upward,
+                          size: 34,
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickActionsHeader extends StatelessWidget {
+  const _QuickActionsHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Text(
+          'Quick Actions',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: context.textPrimary),
+        ),
+        const Spacer(),
+        _ScaleTap(
+          onTap: () {
+            HapticFeedback.lightImpact();
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Add quick action')),
+            );
+          },
+          child: _GlassPill(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            gradient: _GlassGradient.accent,
+            borderColor: AppColors.primary.withValues(alpha: 0.6),
+            child: const Text(
+              'Add +',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.black),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+typedef _BoolProvider = StateProvider<bool>;
+
+class _QuickActionCard extends ConsumerWidget {
+  const _QuickActionCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.provider,
+  });
+
+  final IconData icon;
   final String title;
   final String subtitle;
+  final _BoolProvider provider;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final enabled = ref.watch(provider);
+
+    return _GlassCard(
+      radius: 20,
+      padding: const EdgeInsets.all(AppSpacing.md),
+      gradient: _GlassGradient.secondary,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: context.textPrimary, size: 22),
+          const Spacer(),
+            Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 11, color: context.textSecondary),
+            ),
+          const SizedBox(height: AppSpacing.sm),
+          Align(
+            alignment: Alignment.bottomRight,
+            child: _GlassToggle(
+              value: enabled,
+              onChanged: (next) {
+                HapticFeedback.selectionClick();
+                ref.read(provider.notifier).state = next;
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MetricChip extends StatelessWidget {
+  const _MetricChip({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return _GlassCard(
+      radius: 999,
+      padding: EdgeInsets.zero,
+      gradient: _GlassGradient.secondary,
+      child: SizedBox(
+        width: 72,
+        height: 72,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 16, color: context.textSecondary),
+            const SizedBox(height: 6),
+              Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.textPrimary),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 10, color: context.textTertiary),
+              ),
+            ],
+          ),
+      ),
+    );
+  }
+}
+
+class _GlassToggle extends StatelessWidget {
+  const _GlassToggle({required this.value, required this.onChanged});
+
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => onChanged(!value),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        width: 46,
+        height: 26,
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(999),
+          color: value
+              ? AppColors.primary.withValues(alpha: 0.7)
+              : Colors.white.withValues(alpha: 0.08),
+          border: Border.all(
+            color: value
+                ? AppColors.primary.withValues(alpha: 0.7)
+                : Colors.white.withValues(alpha: 0.12),
+          ),
+          boxShadow: value
+              ? [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.35),
+                    blurRadius: 12,
+                    spreadRadius: 1,
+                  ),
+                ]
+              : [],
+        ),
+        child: AnimatedAlign(
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOut,
+          alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+          child: Container(
+            width: 18,
+            height: 18,
+            decoration: BoxDecoration(
+              color: value ? Colors.black : Colors.white.withValues(alpha: 0.9),
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GlassIconButton extends StatelessWidget {
+  const _GlassIconButton({required this.icon, required this.onTap});
+
   final IconData icon;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(18),
-      onTap: () {
-        HapticFeedback.selectionClick();
-        onTap();
-      },
-      child: Container(
-        height: height,
-        padding: const EdgeInsets.all(AppSpacing.md),
-        decoration: BoxDecoration(
-          color: context.surfaceVariant,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: context.outline),
+    return _ScaleTap(
+      onTap: onTap,
+      child: _GlassCircle(
+        size: 40,
+        child: Icon(icon, color: context.textPrimary, size: 20),
+      ),
+    );
+  }
+}
+
+class _GlassCircleButton extends StatelessWidget {
+  const _GlassCircleButton({required this.icon, required this.size, required this.onTap});
+
+  final IconData icon;
+  final double size;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return _ScaleTap(
+      onTap: onTap,
+      child: _GlassCircle(
+        size: size,
+        gradient: _GlassGradient.accent,
+        borderColor: AppColors.primary.withValues(alpha: 0.5),
+        child: Icon(icon, color: Colors.black, size: 16),
+      ),
+    );
+  }
+}
+
+class _GlassCircle extends StatelessWidget {
+  const _GlassCircle({
+    required this.size,
+    required this.child,
+    this.gradient,
+    this.borderColor,
+  });
+
+  final double size;
+  final Widget child;
+  final List<Color>? gradient;
+  final Color? borderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return _GlassCard(
+      radius: size / 2,
+      padding: EdgeInsets.zero,
+      gradient: gradient ?? _GlassGradient.secondary,
+      borderColor: borderColor,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: Center(child: child),
+      ),
+    );
+  }
+}
+
+class _GlassPill extends StatelessWidget {
+  const _GlassPill({
+    required this.child,
+    required this.padding,
+    this.gradient,
+    this.borderColor,
+  });
+
+  final Widget child;
+  final EdgeInsets padding;
+  final List<Color>? gradient;
+  final Color? borderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return _GlassCard(
+      radius: 999,
+      padding: padding,
+      gradient: gradient ?? _GlassGradient.secondary,
+      borderColor: borderColor,
+      child: child,
+    );
+  }
+}
+
+class _GlassCard extends StatelessWidget {
+  const _GlassCard({
+    required this.child,
+    required this.radius,
+    required this.padding,
+    required this.gradient,
+    this.borderColor,
+  });
+
+  final Widget child;
+  final double radius;
+  final EdgeInsets padding;
+  final List<Color> gradient;
+  final Color? borderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(
+              color: borderColor ?? Colors.white.withValues(alpha: 0.08),
+              width: 0.6,
+            ),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: gradient,
+            ),
+          ),
+          child: Padding(
+            padding: padding,
+            child: child,
+          ),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(icon, color: AppColors.primary),
-            ),
-            const Spacer(),
-            Text(title, style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
-            const SizedBox(height: AppSpacing.xs),
-            Text(subtitle, style: TextStyle(color: context.textSecondary, fontSize: 12)),
-          ],
+      ),
+    );
+  }
+}
+
+class _AvatarCircle extends StatelessWidget {
+  const _AvatarCircle({required this.imageUrl, this.size = 36});
+
+  final String imageUrl;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white.withValues(alpha: 0.3), width: 1.2),
+        image: DecorationImage(
+          image: NetworkImage(imageUrl),
+          fit: BoxFit.cover,
         ),
       ),
     );
   }
 }
 
-class _AnalyticsSection extends StatelessWidget {
+class _ScaleTap extends StatefulWidget {
+  const _ScaleTap({required this.child, required this.onTap});
+
+  final Widget child;
+  final VoidCallback onTap;
+
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: const [
-        Text('Performans Analitiği', style: TextStyle(fontWeight: FontWeight.w600)),
-        SizedBox(height: AppSpacing.sm),
-        _TrendChartCard(),
-        SizedBox(height: AppSpacing.md),
-        _ComplianceChartCard(),
-      ],
-    );
-  }
+  State<_ScaleTap> createState() => _ScaleTapState();
 }
 
-class _TrendChartCard extends StatelessWidget {
-  const _TrendChartCard();
+class _ScaleTapState extends State<_ScaleTap> {
+  bool _pressed = false;
 
-  List<FlSpot> _spots() {
-    return const [
-      FlSpot(0, 62),
-      FlSpot(1, 68),
-      FlSpot(2, 64),
-      FlSpot(3, 72),
-      FlSpot(4, 78),
-      FlSpot(5, 74),
-      FlSpot(6, 82),
-    ];
+  void _setPressed(bool pressed) {
+    if (_pressed == pressed) {
+      return;
+    }
+    setState(() => _pressed = pressed);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: context.surfaceVariant,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: context.outline),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('İSG Güvenlik Skoru', style: TextStyle(fontWeight: FontWeight.w600)),
-          const SizedBox(height: AppSpacing.xs),
-          Text('Son 7 günlük trend', style: TextStyle(color: context.textSecondary, fontSize: 12)),
-          const SizedBox(height: AppSpacing.md),
-          SizedBox(
-            height: 140,
-            child: LineChart(
-              LineChartData(
-                minX: 0,
-                maxX: 6,
-                minY: 50,
-                maxY: 90,
-                gridData: FlGridData(
-                  show: true,
-                  horizontalInterval: 10,
-                  drawVerticalLine: false,
-                  getDrawingHorizontalLine: (value) {
-                    return FlLine(color: context.outline.withAlpha(80), strokeWidth: 1);
-                  },
-                ),
-                titlesData: const FlTitlesData(show: false),
-                borderData: FlBorderData(show: false),
-                lineBarsData: [
-                  LineChartBarData(
-                    spots: _spots(),
-                    isCurved: true,
-                    color: AppColors.primary,
-                    barWidth: 3,
-                    dotData: const FlDotData(show: false),
-                    belowBarData: BarAreaData(
-                      show: true,
-                      color: AppColors.primary.withAlpha(38),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
+    return GestureDetector(
+      onTapDown: (_) => _setPressed(true),
+      onTapCancel: () => _setPressed(false),
+      onTapUp: (_) => _setPressed(false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _pressed ? 0.97 : 1,
+        duration: const Duration(milliseconds: 120),
+        curve: Curves.easeOut,
+        child: widget.child,
       ),
     );
   }
 }
 
-class _ComplianceChartCard extends StatelessWidget {
-  const _ComplianceChartCard();
+class _GlassGradient {
+  static final List<Color> primary = [
+    const Color(0xFF0F2016).withValues(alpha: 0.78),
+    const Color(0xFF0B1510).withValues(alpha: 0.62),
+  ];
 
-  List<BarChartGroupData> _bars() {
-    return [
-      BarChartGroupData(
-        x: 0,
-        barRods: [BarChartRodData(toY: 78, width: 10, color: AppColors.primary)],
-      ),
-      BarChartGroupData(
-        x: 1,
-        barRods: [BarChartRodData(toY: 64, width: 10, color: AppColors.secondary)],
-      ),
-      BarChartGroupData(
-        x: 2,
-        barRods: [BarChartRodData(toY: 72, width: 10, color: AppColors.primary.withAlpha(180))],
-      ),
-    ];
-  }
+  static final List<Color> secondary = [
+    const Color(0xFF0C1A13).withValues(alpha: 0.66),
+    const Color(0xFF09120D).withValues(alpha: 0.48),
+  ];
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: context.surfaceVariant,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: context.outline),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('İSG Uyumluluk Dağılımı', style: TextStyle(fontWeight: FontWeight.w600)),
-          const SizedBox(height: AppSpacing.xs),
-          Text('Saha bazlı analiz', style: TextStyle(color: context.textSecondary, fontSize: 12)),
-          const SizedBox(height: AppSpacing.md),
-          SizedBox(
-            height: 140,
-            child: BarChart(
-              BarChartData(
-                maxY: 100,
-                borderData: FlBorderData(show: false),
-                gridData: FlGridData(
-                  show: true,
-                  horizontalInterval: 20,
-                  drawVerticalLine: false,
-                  getDrawingHorizontalLine: (value) {
-                    return FlLine(color: context.outline.withAlpha(80), strokeWidth: 1);
-                  },
-                ),
-                titlesData: FlTitlesData(
-                  leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (value, meta) {
-                        const labels = ['A', 'B', 'M'];
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Text(
-                            labels[value.toInt()],
-                            style: TextStyle(color: context.textSecondary, fontSize: 11),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                barGroups: _bars(),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  static final List<Color> accent = [
+    AppColors.primary.withValues(alpha: 0.92),
+    AppColors.secondary.withValues(alpha: 0.7),
+  ];
 }
-
-class _AiInsightCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: context.surfaceVariant,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: context.outline),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Akıllı Özet', style: TextStyle(fontWeight: FontWeight.w600)),
-          SizedBox(height: AppSpacing.sm),
-          Text(
-            'Bugün rüzgar hızı yüksek. Vinç çalışmalarında güvenlik mesafesine dikkat edin.',
-            style: TextStyle(color: context.textSecondary),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _UpcomingTasks extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text('Yaklaşan Görevler', style: TextStyle(fontWeight: FontWeight.w600)),
-        const SizedBox(height: AppSpacing.sm),
-        ...List.generate(3, (index) {
-          return Container(
-            margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              color: context.surfaceVariant,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: context.outline),
-            ),
-            child: Row(
-              children: [
-                const Icon(Icons.check_circle_outline, color: AppColors.primary),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text('Bugün yapılacak denetim ${index + 1}'),
-                ),
-                Icon(Icons.chevron_right, color: context.textSecondary),
-              ],
-            ),
-          );
-        }),
-      ],
-    );
-  }
-}
-
-
-

@@ -24,7 +24,7 @@ Future<void> showAppFabSheet(BuildContext context) async {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Hızlı İşlem Seçimi',
+              'Quick Actions',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
@@ -40,25 +40,25 @@ Future<void> showAppFabSheet(BuildContext context) async {
                 childAspectRatio: 1.6,
                 children: [
                   _FabTile(
-                    title: 'S.O.S Acil Durum',
+                    title: 'S.O.S Emergency',
                     icon: Icons.sos,
                     color: Theme.of(context).colorScheme.error,
                     onTap: () => context.push('/sos'),
                   ),
                   _FabTile(
-                    title: 'Ramak Kala',
+                    title: 'Near Miss',
                     icon: Icons.report_problem_outlined,
                     color: Theme.of(context).colorScheme.primary,
                     onTap: () => context.push('/near-miss'),
                   ),
                   _FabTile(
-                    title: 'Olay/Kaza Bildir',
+                    title: 'Report Incident',
                     icon: Icons.warning_amber_outlined,
                     color: Theme.of(context).colorScheme.primary,
                     onTap: () => context.push('/accident-report'),
                   ),
                   _FabTile(
-                    title: 'QR Ekipman Tara',
+                    title: 'Scan Equipment QR',
                     icon: Icons.qr_code_scanner,
                     color: AppColors.primary,
                     onTap: () => context.push('/qr-scanner'),

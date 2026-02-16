@@ -9,7 +9,7 @@ class AssemblyPointView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Toplanma Yoklaması')),
+      appBar: AppBar(title: const Text('Assembly Roll Call')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.assemblyPoint,
@@ -17,15 +17,15 @@ class AssemblyPointView extends StatelessWidget {
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           padding: const EdgeInsets.all(AppSpacing.md),
           children: const [
-            Text('Alanda Olanlar', style: TextStyle(fontWeight: FontWeight.w600)),
+            Text('On Site', style: TextStyle(fontWeight: FontWeight.w600)),
             SizedBox(height: AppSpacing.sm),
-            ListTile(title: Text('Ayşe Demir')),
-            ListTile(title: Text('Mehmet Kaya')),
+            ListTile(title: Text('Emma Stone')),
+            ListTile(title: Text('Liam Carter')),
             SizedBox(height: AppSpacing.lg),
-            Text('Eksikler', style: TextStyle(fontWeight: FontWeight.w600)),
+            Text('Missing', style: TextStyle(fontWeight: FontWeight.w600)),
             SizedBox(height: AppSpacing.sm),
-            ListTile(title: Text('Ali Yılmaz')),
-            ListTile(title: Text('Zeynep Arslan')),
+            ListTile(title: Text('Olivia Brooks')),
+            ListTile(title: Text('Noah Reed')),
           ],
         ),
       ),

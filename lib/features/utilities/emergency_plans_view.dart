@@ -8,7 +8,7 @@ class EmergencyPlansView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Acil Durum Planları')),
+      appBar: AppBar(title: const Text('Emergency Plans')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.emergencyPlans,
@@ -18,7 +18,7 @@ class EmergencyPlansView extends StatelessWidget {
             SliverFillRemaining(
               hasScrollBody: false,
               child: Center(
-                child: Text('PDF plan görüntüleyici burada yer alacak.'),
+                child: Text('PDF plan viewer will appear here.'),
               ),
             ),
           ],

@@ -15,30 +15,30 @@ class DocumentsHubView extends StatefulWidget {
 }
 
 class _DocumentsHubViewState extends State<DocumentsHubView> {
-  String _filter = 'Tümü';
+  String _filter = 'All';
 
   final List<String> _filters = const [
-    'Tümü',
-    'Risk Değerlendirmesi',
-    'Acil Durum Planı',
-    'Yıllık Rapor',
-    'Eğitim Planı',
-    'KKD Teslim Formu',
+    'All',
+    'Risk Assessment',
+    'Emergency Plan',
+    'Annual Report',
+    'Training Plan',
+    'PPE Issuance Form',
   ];
 
   @override
   Widget build(BuildContext context) {
     final documents = [
-      _DocumentCardData('Risk Değerlendirme Raporu', 'A Blok Şantiyesi', DateTime.now().add(const Duration(days: 18))),
-      _DocumentCardData('Acil Durum Eylem Planı', 'B Blok Şantiyesi', DateTime.now().add(const Duration(days: 42))),
-      _DocumentCardData('İSG Yıllık Faaliyet Raporu', 'Merkez Ofis', DateTime.now().add(const Duration(days: 96))),
-      _DocumentCardData('Yıllık Eğitim Planı', 'A Blok Şantiyesi', DateTime.now().add(const Duration(days: 12))),
-      _DocumentCardData('KKD Teslim/Tesellüm Formu', 'B Blok Şantiyesi', DateTime.now().add(const Duration(days: 30))),
+      _DocumentCardData('Risk Assessment Report', 'Block A Site', DateTime.now().add(const Duration(days: 18))),
+      _DocumentCardData('Emergency Response Plan', 'Block B Site', DateTime.now().add(const Duration(days: 42))),
+      _DocumentCardData('OHS Annual Activity Report', 'Head Office', DateTime.now().add(const Duration(days: 96))),
+      _DocumentCardData('Annual Training Plan', 'Block A Site', DateTime.now().add(const Duration(days: 12))),
+      _DocumentCardData('PPE Issuance / Receipt Form', 'Block B Site', DateTime.now().add(const Duration(days: 30))),
     ];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Doküman Yönetim Merkezi'),
+        title: const Text('Document Management Center'),
         actions: [
           IconButton(
             onPressed: () => _showNewDocumentSheet(context),
@@ -81,7 +81,7 @@ class _DocumentsHubViewState extends State<DocumentsHubView> {
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            Text('Aktif Doküman Listesi', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+            Text('Active Document List', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
             const SizedBox(height: AppSpacing.sm),
             ...documents.map((doc) => _DocumentCard(data: doc)),
             const SizedBox(height: AppSpacing.xxxl),
@@ -106,13 +106,13 @@ class _DocumentsHubViewState extends State<DocumentsHubView> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Yeni Doküman Kaydı', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+              Text('New Document Entry', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
               const SizedBox(height: AppSpacing.md),
-              _DocTypeTile('Risk Değerlendirmesi'),
-              _DocTypeTile('Acil Durum Eylem Planı'),
-              _DocTypeTile('İSG Yıllık Raporu'),
-              _DocTypeTile('Eğitim Planı'),
-              _DocTypeTile('KKD Teslim/Tesellüm Formu'),
+              _DocTypeTile('Risk Assessment'),
+              _DocTypeTile('Emergency Response Plan'),
+              _DocTypeTile('OHS Annual Report'),
+              _DocTypeTile('Training Plan'),
+              _DocTypeTile('PPE Issuance / Receipt Form'),
             ],
           ),
         );
@@ -151,9 +151,10 @@ class _OverviewCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Doküman Kontrol Merkezi', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+                Text('Document Control Center',
+                    style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
                 const SizedBox(height: AppSpacing.xs),
-                Text('Otomatik periyodik izleme ve bildirim', style: TextStyle(color: context.textSecondary)),
+                Text('Automated periodic tracking and alerts', style: TextStyle(color: context.textSecondary)),
               ],
             ),
           ),
@@ -176,13 +177,18 @@ class _DocTypeTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      title: Text(title, style: TextStyle(color: context.textPrimary)),
+      title: Text(
+        title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(color: context.textPrimary),
+      ),
       trailing: Icon(Icons.chevron_right, color: context.textSecondary),
       onTap: () {
         HapticFeedback.selectionClick();
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$title için yeni kayıt oluşturuldu.')),
+          SnackBar(content: Text('New record created for $title.')),
         );
       },
     );
@@ -243,19 +249,29 @@ class _DocumentCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(data.title, style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+                  Text(
+                    data.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary),
+                  ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(data.company, style: TextStyle(color: context.textSecondary, fontSize: 12)),
+                  Text(
+                    data.company,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: context.textSecondary, fontSize: 12),
+                  ),
                 ],
               ),
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text('Kalan', style: TextStyle(color: context.textSecondary, fontSize: 11)),
+                Text('Remaining', style: TextStyle(color: context.textSecondary, fontSize: 11)),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  '$daysLeft gün',
+                  '$daysLeft days',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     color: warning ? Theme.of(context).colorScheme.error : context.textPrimary,

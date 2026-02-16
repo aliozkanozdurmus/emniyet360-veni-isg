@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../app/widgets/refresh_wrapper.dart';
 import '../../core/constants/app_colors.dart';
@@ -12,7 +12,7 @@ class DocumentDetailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Evrak DetayÄ±')),
+      appBar: AppBar(title: const Text('Document Details')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.documentsHub,
@@ -46,15 +46,16 @@ class _DocumentSummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Risk Analizi', style: TextStyle(fontWeight: FontWeight.w700, color: context.textPrimary)),
+          Text('Risk Analysis', style: TextStyle(fontWeight: FontWeight.w700, color: context.textPrimary)),
           const SizedBox(height: AppSpacing.xs),
-          Text('A Blok Åžantiyesi', style: TextStyle(color: context.textSecondary)),
+          Text('Block A Site', style: TextStyle(color: context.textSecondary)),
           const SizedBox(height: AppSpacing.sm),
-          Row(
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
             children: [
-              _Tag('Son gÃ¼ncelleme', '12 gÃ¼n Ã¶nce'),
-              const SizedBox(width: AppSpacing.sm),
-              _Tag('GeÃ§erlilik', '18 gÃ¼n'),
+              _Tag('Last update', '12 days ago'),
+              _Tag('Validity', '18 days'),
             ],
           ),
         ],
@@ -76,10 +77,10 @@ class _AttachmentCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('PDF ve Ekler', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+          Text('PDFs & Attachments', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
           const SizedBox(height: AppSpacing.sm),
-          _AttachmentTile('risk_analizi_v3.pdf'),
-          _AttachmentTile('ek_rapor_1.pdf'),
+          _AttachmentTile('risk_analysis_v3.pdf'),
+          _AttachmentTile('attachment_report_1.pdf'),
         ],
       ),
     );
@@ -96,11 +97,11 @@ class _ActionsRow extends StatelessWidget {
             onPressed: () {
               HapticFeedback.selectionClick();
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Demo: PDF eklendi.')),
+                const SnackBar(content: Text('Demo: PDF attached.')),
               );
             },
             icon: const Icon(Icons.upload_file),
-            label: const Text('PDF Ekle'),
+            label: const Text('Attach PDF'),
           ),
         ),
         const SizedBox(width: AppSpacing.md),
@@ -109,11 +110,11 @@ class _ActionsRow extends StatelessWidget {
             onPressed: () {
               HapticFeedback.selectionClick();
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Demo: PDF gÃ¶rÃ¼ntÃ¼lendi.')),
+                const SnackBar(content: Text('Demo: PDF opened.')),
               );
             },
             icon: const Icon(Icons.picture_as_pdf),
-            label: const Text('GÃ¶rÃ¼ntÃ¼le'),
+            label: const Text('View'),
           ),
         ),
       ],
@@ -139,7 +140,12 @@ class _AttachmentTile extends StatelessWidget {
         ),
         child: const Icon(Icons.picture_as_pdf, color: AppColors.primary),
       ),
-      title: Text(title, style: TextStyle(color: context.textPrimary)),
+      title: Text(
+        title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(color: context.textPrimary),
+      ),
       trailing: Icon(Icons.chevron_right, color: context.textSecondary),
       onTap: () {
         HapticFeedback.selectionClick();
@@ -164,9 +170,10 @@ class _Tag extends StatelessWidget {
       ),
       child: Text(
         '$title: $value',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.w600),
       ),
     );
   }
 }
-

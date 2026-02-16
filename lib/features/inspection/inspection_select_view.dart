@@ -13,14 +13,14 @@ class InspectionSelectView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      _InspectionCategory('Şantiye/Saha', Icons.apartment),
-      _InspectionCategory('Elektrik Tesisatı', Icons.electrical_services_outlined),
-      _InspectionCategory('İş Ekipmanları', Icons.precision_manufacturing_outlined),
-      _InspectionCategory('Kimyasal Riskler', Icons.science_outlined),
+      _InspectionCategory('Site / Field', Icons.apartment),
+      _InspectionCategory('Electrical Systems', Icons.electrical_services_outlined),
+      _InspectionCategory('Work Equipment', Icons.precision_manufacturing_outlined),
+      _InspectionCategory('Chemical Risks', Icons.science_outlined),
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Denetim Türü Seçimi')),
+      appBar: AppBar(title: const Text('Select Inspection Type')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.inspectionSelect,
@@ -33,7 +33,8 @@ class InspectionSelectView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Sık Kullanılan Şablonlar', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+                    Text('Frequently Used Templates',
+                        style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
                     const SizedBox(height: AppSpacing.sm),
                     SizedBox(
                       height: 120,
@@ -41,22 +42,22 @@ class InspectionSelectView extends StatelessWidget {
                         scrollDirection: Axis.horizontal,
                         children: [
                           _QuickTemplateCard(
-                            title: 'Genel İSG Denetimi',
-                            subtitle: '~15 dk',
+                            title: 'General OHS Inspection',
+                            subtitle: '~15 min',
                             icon: Icons.fact_check_outlined,
-                            onTap: () => context.push('/inspection/form/Genel'),
+                            onTap: () => context.push('/inspection/form/General'),
                           ),
                           _QuickTemplateCard(
-                            title: 'Yüksekte Çalışma Kontrolü',
-                            subtitle: '~12 dk',
+                            title: 'Working at Height Check',
+                            subtitle: '~12 min',
                             icon: Icons.hiking_outlined,
-                            onTap: () => context.push('/inspection/form/Yüksekte'),
+                            onTap: () => context.push('/inspection/form/Working%20at%20Height'),
                           ),
                           _QuickTemplateCard(
-                            title: 'Yangın Güvenliği',
-                            subtitle: '~10 dk',
+                            title: 'Fire Safety',
+                            subtitle: '~10 min',
                             icon: Icons.local_fire_department_outlined,
-                            onTap: () => context.push('/inspection/form/Yangın'),
+                            onTap: () => context.push('/inspection/form/Fire%20Safety'),
                           ),
                         ],
                       ),
@@ -96,7 +97,8 @@ class InspectionSelectView extends StatelessWidget {
                               ),
                             ),
                             const Spacer(),
-                            Text(item.title, style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+                            Text(item.title,
+                                style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
                           ],
                         ),
                       ),

@@ -13,7 +13,7 @@ class AiChatView extends StatefulWidget {
 
 class _AiChatViewState extends State<AiChatView> {
   final List<_ChatMessage> _messages = [
-    _ChatMessage('Merhaba, nasÄ±l yardÄ±mcÄ± olabilirim?', false),
+    _ChatMessage('Hello, how can I help you?', false),
   ];
   final _controller = TextEditingController();
 
@@ -30,7 +30,7 @@ class _AiChatViewState extends State<AiChatView> {
     }
     setState(() {
       _messages.add(_ChatMessage(text, true));
-      _messages.add(_ChatMessage('ProsedÃ¼r 4.2 gereÄŸi emniyet kemeri zorunludur.', false));
+      _messages.add(_ChatMessage('Per procedure 4.2, a safety harness is required.', false));
       _controller.clear();
     });
   }
@@ -39,7 +39,7 @@ class _AiChatViewState extends State<AiChatView> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('AI Asistan')),
+      appBar: AppBar(title: const Text('AI Assistant')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.aiChat,
@@ -85,7 +85,7 @@ class _AiChatViewState extends State<AiChatView> {
                         Expanded(
                           child: TextField(
                             controller: _controller,
-                            decoration: const InputDecoration(hintText: 'Soru sorun'),
+                            decoration: const InputDecoration(hintText: 'Ask a question'),
                           ),
                         ),
                         const SizedBox(width: AppSpacing.sm),

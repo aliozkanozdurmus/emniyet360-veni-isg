@@ -1,40 +1,40 @@
 {
-  "title": "Genel Denetim",
+  "title": "General Inspection",
   "sections": [
     {
-      "title": "KKD Kontrolü",
+      "title": "PPE Check",
       "fields": [
         {
           "id": "helmet",
           "type": "checkbox",
-          "label": "Baret",
+          "label": "Hard Hat",
           "required": true
         },
         {
           "id": "vest",
           "type": "checkbox",
-          "label": "Reflektif Yelek",
+          "label": "Reflective Vest",
           "required": true
         }
       ]
     },
     {
-      "title": "Riskler",
+      "title": "Risks",
       "fields": [
         {
           "id": "guardrails",
           "type": "radio",
-          "label": "Korkuluk Durumu",
+          "label": "Guardrail Status",
           "options": [
-            "Mevcut",
-            "Eksik",
-            "Hasarli"
+            "Present",
+            "Missing",
+            "Damaged"
           ]
         },
         {
           "id": "notes",
           "type": "text",
-          "label": "Açiklama",
+          "label": "Notes",
           "multiline": true
         }
       ]

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppPageGradients {
-  static const Color dashboard = Color(0xFFC9F3E5);
+  static const Color dashboard = Color(0xFF2DFF88);
   static const Color fieldOps = Color(0xFFF2E3C8);
   static const Color training = Color(0xFFE3D4F4);
   static const Color profile = Color(0xFFD3E6F8);

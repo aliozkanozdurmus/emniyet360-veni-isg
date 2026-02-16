@@ -43,9 +43,9 @@ class _InspectionFormViewState extends State<InspectionFormView> {
     await picker.pickImage(source: ImageSource.camera);
 
     _values['helmet'] = false;
-    _values['guardrails'] = 'Eksik';
+    _values['guardrails'] = 'Missing';
     _textControllers.putIfAbsent('notes', () => TextEditingController()).text =
-        'AI analizi: Baret eksik ve korkuluklar tam değil.';
+        'AI analysis: hard hat is missing and guardrails are incomplete.';
 
     setState(() => _loadingAi = false);
   }
@@ -53,7 +53,7 @@ class _InspectionFormViewState extends State<InspectionFormView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('${widget.category} Denetimi')),
+      appBar: AppBar(title: Text('${widget.category} Inspection')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.inspectionForm,
@@ -90,14 +90,14 @@ class _InspectionFormViewState extends State<InspectionFormView> {
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(
                         child: Text(
-                          form['title'] as String? ?? 'Denetim Formu',
+                          form['title'] as String? ?? 'Inspection Form',
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
                       ElevatedButton.icon(
                         onPressed: _loadingAi ? null : _runAiAssist,
                         icon: const Icon(Icons.auto_awesome),
-                        label: Text(_loadingAi ? 'Analiz...' : 'AI ile Analiz Et'),
+                        label: Text(_loadingAi ? 'Analyzing...' : 'Analyze with AI'),
                       ),
                     ],
                   ),
@@ -114,7 +114,7 @@ class _InspectionFormViewState extends State<InspectionFormView> {
                 ],
                 ElevatedButton(
                   onPressed: () => context.push('/inspection/preview'),
-                  child: const Text('Önizleme'),
+                  child: const Text('Preview'),
                 ),
               ],
             );

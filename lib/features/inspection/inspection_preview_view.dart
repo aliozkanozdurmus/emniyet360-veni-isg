@@ -41,13 +41,13 @@ class _InspectionPreviewViewState extends State<InspectionPreviewView> {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Text('Denetim Özeti', style: pw.TextStyle(fontSize: 20)),
+              pw.Text('Inspection Summary', style: pw.TextStyle(fontSize: 20)),
               pw.SizedBox(height: 12),
-              pw.Text('Baret: Eksik'),
-              pw.Text('Korkuluk: Eksik'),
-              pw.Text('Açıklama: AI analizi ile dolduruldu.'),
+              pw.Text('Hard Hat: Missing'),
+              pw.Text('Guardrail: Missing'),
+              pw.Text('Notes: Filled by AI analysis.'),
               pw.SizedBox(height: 24),
-              pw.Text('İmza:'),
+              pw.Text('Signature:'),
               if (signature != null) pw.Image(pw.MemoryImage(signature), width: 200, height: 80),
             ],
           );
@@ -60,14 +60,14 @@ class _InspectionPreviewViewState extends State<InspectionPreviewView> {
     await file.writeAsBytes(await doc.save());
 
     await SharePlus.instance.share(
-      ShareParams(text: 'Denetim raporu', files: [XFile(file.path)]),
+      ShareParams(text: 'Inspection report', files: [XFile(file.path)]),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Denetim Önizleme')),
+      appBar: AppBar(title: const Text('Inspection Preview')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.inspectionPreview,
@@ -75,11 +75,11 @@ class _InspectionPreviewViewState extends State<InspectionPreviewView> {
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
-            _SummaryTile(title: 'Baret', value: 'Eksik'),
-            _SummaryTile(title: 'Korkuluk', value: 'Eksik'),
-            _SummaryTile(title: 'Açıklama', value: 'AI analizi ile dolduruldu.'),
+            _SummaryTile(title: 'Hard Hat', value: 'Missing'),
+            _SummaryTile(title: 'Guardrail', value: 'Missing'),
+            _SummaryTile(title: 'Notes', value: 'Filled by AI analysis.'),
             const SizedBox(height: AppSpacing.lg),
-            const Text('İmza', style: TextStyle(fontWeight: FontWeight.w600)),
+            const Text('Signature', style: TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: AppSpacing.sm),
             Container(
               height: 160,
@@ -99,14 +99,14 @@ class _InspectionPreviewViewState extends State<InspectionPreviewView> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => _signatureController.clear(),
-                    child: const Text('Temizle'),
+                    child: const Text('Clear'),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: _exportPdf,
-                    child: const Text('PDF Paylaş'),
+                    child: const Text('Share PDF'),
                   ),
                 ),
               ],

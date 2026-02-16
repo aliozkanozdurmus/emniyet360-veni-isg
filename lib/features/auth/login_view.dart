@@ -51,7 +51,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
     }
 
     final authenticated = await _localAuth.authenticate(
-      localizedReason: 'Biyometrik doğrulama ile giriş yapın',
+      localizedReason: 'Sign in using biometric authentication',
       options: const AuthenticationOptions(biometricOnly: true),
     );
 
@@ -74,7 +74,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
             children: [
               const SizedBox(height: AppSpacing.xxxl),
               Text(
-                'ISG Master AI',
+                'OHS Master AI',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
@@ -83,20 +83,20 @@ class _LoginViewState extends ConsumerState<LoginView> {
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                'İSG süreçlerini güvenle yönetin',
+                'Manage OHS workflows with confidence',
                 style: TextStyle(color: context.textSecondary),
               ),
               const SizedBox(height: AppSpacing.xxl),
               TextField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(labelText: 'E-posta'),
+                decoration: const InputDecoration(labelText: 'Email'),
               ),
               const SizedBox(height: AppSpacing.md),
               TextField(
                 controller: _passwordController,
                 obscureText: true,
-                decoration: const InputDecoration(labelText: 'Şifre'),
+                decoration: const InputDecoration(labelText: 'Password'),
               ),
               const SizedBox(height: AppSpacing.lg),
               SizedBox(
@@ -109,7 +109,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Giriş Yap'),
+                      : const Text('Sign In'),
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
@@ -118,7 +118,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
                 child: OutlinedButton.icon(
                   onPressed: _biometricLogin,
                   icon: const Icon(Icons.fingerprint, color: AppColors.primary),
-                  label: const Text('Biyometrik Giriş'),
+                  label: const Text('Biometric Sign-In'),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),

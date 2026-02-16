@@ -42,10 +42,10 @@ class _ExamViewState extends State<ExamView> {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Sınav Tamamlandı'),
-        content: const Text('Süre doldu veya sınav tamamlandı.'),
+        title: const Text('Exam Completed'),
+        content: const Text('Time is up or the exam has been submitted.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Tamam')),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK')),
         ],
       ),
     );
@@ -58,7 +58,7 @@ class _ExamViewState extends State<ExamView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Sınav'),
+        title: const Text('Exam'),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.md),
@@ -78,9 +78,9 @@ class _ExamViewState extends State<ExamView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Soru ${index + 1}', style: const TextStyle(fontWeight: FontWeight.w600)),
+                  Text('Question ${index + 1}', style: const TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: AppSpacing.sm),
-                  const Text('Emniyet kemeri hangi durumlarda zorunludur?'),
+                  const Text('In which situations is a safety harness required?'),
                   const SizedBox(height: AppSpacing.md),
                   RadioGroup<int>(
                     groupValue: _answers[index],
@@ -89,7 +89,7 @@ class _ExamViewState extends State<ExamView> {
                       children: List.generate(4, (option) {
                         return RadioListTile<int>(
                           value: option,
-                          title: Text('Seçenek ${option + 1}'),
+                          title: Text('Option ${option + 1}'),
                         );
                       }),
                     ),

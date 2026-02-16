@@ -15,14 +15,14 @@ class FeedbackWallView extends StatefulWidget {
 
 class _FeedbackWallViewState extends State<FeedbackWallView> {
   final List<_FeedbackItem> _items = [
-    _FeedbackItem('İyi Uygulama', 'Yeni ekipman kontrol listesi paylaşımı', 12),
-    _FeedbackItem('Öneri', 'İskele kontrol sıklığı artırılmalı', 5),
+    _FeedbackItem('Best Practice', 'Shared a new equipment inspection checklist', 12),
+    _FeedbackItem('Suggestion', 'Scaffold inspection frequency should be increased', 5),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Öneri Duvarı')),
+      appBar: AppBar(title: const Text('Feedback Wall')),
       body: RefreshWrapper(
         onRefresh: () async {},
         accentColor: AppPageGradients.feedbackWall,

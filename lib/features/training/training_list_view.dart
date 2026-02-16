@@ -13,9 +13,9 @@ class TrainingListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      _TrainingItem('İSG Eğitim Sınavı', 'Yetkinlik Değerlendirme', '/exam'),
-      _TrainingItem('Toolbox (İş Başı) Konuşması', 'Saha Bilgilendirme', '/toolbox'),
-      _TrainingItem('Eğitim Dokümantasyonu', 'Yıllık Eğitim Planları', '/documents-hub'),
+      _TrainingItem('OHS Training Exam', 'Competency Assessment', '/exam'),
+      _TrainingItem('Toolbox Talk', 'Field briefing', '/toolbox'),
+      _TrainingItem('Training Documentation', 'Annual training plans', '/documents-hub'),
     ];
 
     return RefreshWrapper(
@@ -27,7 +27,7 @@ class TrainingListView extends StatelessWidget {
         children: [
           _TrainingOverview(),
           const SizedBox(height: AppSpacing.lg),
-          Text('Eğitim Modülleri', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+          Text('Training Modules', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
           const SizedBox(height: AppSpacing.sm),
           ...items.map((item) => _TrainingCard(item: item)),
           const SizedBox(height: AppSpacing.xxxl),
@@ -63,9 +63,10 @@ class _TrainingOverview extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Eğitim ve Gelişim Paneli', style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
+                Text('Training & Development Hub',
+                    style: TextStyle(fontWeight: FontWeight.w600, color: context.textPrimary)),
                 const SizedBox(height: AppSpacing.xs),
-                Text('Eğitim planları, sınavlar ve iş başı konuşmaları', style: TextStyle(color: context.textSecondary)),
+                Text('Training plans, exams, and toolbox talks', style: TextStyle(color: context.textSecondary)),
               ],
             ),
           ),

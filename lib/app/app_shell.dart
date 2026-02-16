@@ -19,9 +19,9 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   final List<String> _locations = const [
-    'A Blok Santiyesi',
-    'B Blok Santiyesi',
-    'Merkez Ofis',
+    'Block A Site',
+    'Block B Site',
+    'Head Office',
   ];
 
   late String _selectedLocation = _locations.first;
