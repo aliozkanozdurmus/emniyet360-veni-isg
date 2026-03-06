@@ -1,5 +1,5 @@
-name: isg_master_ai
-description: "ISG Master AI mobile application."
+name: emniyet360_veni_isg
+description: "Emniyet360 - Veni ISG mobile application."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

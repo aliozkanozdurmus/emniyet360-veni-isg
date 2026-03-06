@@ -1,11 +1,11 @@
 {
-    "name": "isg_master_ai",
-    "short_name": "isg_master_ai",
+    "name": "Emniyet360 - Veni ISG",
+    "short_name": "Emniyet360",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Emniyet360 - Veni ISG web application.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

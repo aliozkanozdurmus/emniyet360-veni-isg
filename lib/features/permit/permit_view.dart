@@ -83,7 +83,7 @@ class _PermitViewState extends State<PermitView> {
                 children: [
                   TileLayer(
                     urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    userAgentPackageName: 'isg_master_ai',
+                    userAgentPackageName: 'emniyet360_veni_isg',
                   ),
                   MarkerLayer(
                     markers: [

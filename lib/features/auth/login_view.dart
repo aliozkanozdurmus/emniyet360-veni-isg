@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,8 +35,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
     setState(() => _isLoading = true);
     HapticFeedback.selectionClick();
 
-    const demoToken =
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZW1vIiwiZXhwIjo0MTAyNDQ0ODAwfQ.signature';
+    final demoToken = _buildDemoToken();
 
     await ref.read(tokenRepositoryProvider).saveToken(demoToken);
 
@@ -60,6 +61,22 @@ class _LoginViewState extends ConsumerState<LoginView> {
     }
   }
 
+  String _buildDemoToken() {
+    final header = base64Url
+        .encode(utf8.encode(jsonEncode(const {'alg': 'none', 'typ': 'JWT'})))
+        .replaceAll('=', '');
+    final exp =
+        DateTime.now()
+            .toUtc()
+            .add(const Duration(days: 30))
+            .millisecondsSinceEpoch ~/
+        1000;
+    final payload = base64Url
+        .encode(utf8.encode(jsonEncode({'sub': 'demo', 'exp': exp})))
+        .replaceAll('=', '');
+    return '$header.$payload.mock-signature';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -67,14 +84,16 @@ class _LoginViewState extends ConsumerState<LoginView> {
         onRefresh: () async {},
         accentColor: AppPageGradients.profile,
         child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: AppSpacing.xxxl),
               Text(
-                'OHS Master AI',
+                'Emniyet360 - Veni ISG',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,

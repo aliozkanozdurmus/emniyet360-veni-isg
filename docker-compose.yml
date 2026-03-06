@@ -3,15 +3,15 @@
 services:
   postgres:
     image: postgres:17
-    container_name: isg_master_ai_postgres
+    container_name: emniyet360_veni_isg_postgres
     environment:
-      POSTGRES_USER: isg
-      POSTGRES_PASSWORD: isg_password
-      POSTGRES_DB: isg_master_ai
+      POSTGRES_USER: ${POSTGRES_USER:-isg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-emniyet360_veni_isg}
     ports:
       - '5432:5432'
     volumes:
-      - isg_master_ai_pgdata:/var/lib/postgresql/data
+      - emniyet360_veni_isg_pgdata:/var/lib/postgresql/data
 
 volumes:
-  isg_master_ai_pgdata:
+  emniyet360_veni_isg_pgdata:
