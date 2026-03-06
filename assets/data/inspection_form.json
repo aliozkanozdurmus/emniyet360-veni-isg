@@ -1,0 +1,43 @@
+{
+  "title": "General Inspection",
+  "sections": [
+    {
+      "title": "PPE Check",
+      "fields": [
+        {
+          "id": "helmet",
+          "type": "checkbox",
+          "label": "Hard Hat",
+          "required": true
+        },
+        {
+          "id": "vest",
+          "type": "checkbox",
+          "label": "Reflective Vest",
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": "Risks",
+      "fields": [
+        {
+          "id": "guardrails",
+          "type": "radio",
+          "label": "Guardrail Status",
+          "options": [
+            "Present",
+            "Missing",
+            "Damaged"
+          ]
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "label": "Notes",
+          "multiline": true
+        }
+      ]
+    }
+  ]
+}
