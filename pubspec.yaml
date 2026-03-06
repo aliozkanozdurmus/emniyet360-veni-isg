@@ -63,7 +63,7 @@ dependencies:
   uuid: ^4.5.1
   video_compress: ^3.1.4
   workmanager: ^0.7.0
-  sensors_plus: ^6.1.0
+  sensors_plus: ^7.0.0
   flutter_map: ^8.2.2
   latlong2: ^0.9.1
 
