@@ -60,7 +60,7 @@ dependencies:
   shimmer: ^3.0.0
   socket_io_client: ^3.1.2
   speech_to_text: ^7.3.0
-  uuid: ^4.5.1
+  uuid: ^4.5.3
   video_compress: ^3.1.4
   workmanager: ^0.7.0
   sensors_plus: ^6.1.0
