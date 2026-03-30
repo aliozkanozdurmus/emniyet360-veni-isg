@@ -53,7 +53,7 @@ dependencies:
   nfc_manager: ^4.1.0
   path_provider: ^2.1.5
   pdf: ^3.11.3
-  shared_preferences: ^2.5.2
+  shared_preferences: ^2.5.5
   share_plus: ^11.1.0
   signature: ^6.0.1
   fl_chart: ^1.0.0
